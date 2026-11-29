@@ -941,3 +941,211 @@
 .extension-error h3 {
     color: #a43c3c;
 }
+
+/* ==========================================
+   LAEF — IDENTIDADE VISUAL: PESQUISA
+========================================== */
+
+.page-pesquisa {
+    --research-blue: #245B78;
+    --research-blue-dark: #142D49;
+    --research-cyan: #83C5D1;
+    --research-cyan-light: #D8EDF0;
+    --research-paper: #EDF2F3;
+}
+
+/* HERO */
+
+.page-pesquisa .research-hero {
+    background: #142D49;
+}
+
+.page-pesquisa .action-hero-grid {
+    background-image:
+        linear-gradient(rgba(131, 197, 209, .08) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(131, 197, 209, .08) 1px, transparent 1px);
+}
+
+.page-pesquisa .action-hero-content .eyebrow {
+    color: #83C5D1;
+}
+
+.page-pesquisa .action-hero-content h1 span {
+    color: #CC582C;
+}
+
+.page-pesquisa .action-hero-content p {
+    color: #D0E0E8;
+}
+
+.page-pesquisa .action-hero-number {
+    color: #83C5D1;
+}
+
+.page-pesquisa .action-hero-footer {
+    border-color: rgba(131, 197, 209, .25);
+    color: #83C5D1;
+}
+
+/* APRESENTAÇÃO */
+
+.page-pesquisa .action-intro {
+    background: #EDF2F3;
+}
+
+.page-pesquisa .action-intro .section-index {
+    color: #245B78;
+}
+
+.page-pesquisa .action-intro h2 em {
+    color: #245B78;
+}
+
+.page-pesquisa .action-intro-text p {
+    color: #596B75;
+}
+
+.page-pesquisa .action-intro-text .action-lead {
+    color: #142D49;
+}
+
+/* EIXOS DE PESQUISA */
+
+.page-pesquisa .action-topics {
+    background: #142D49;
+}
+
+.page-pesquisa .action-topics .section-index {
+    color: #83C5D1;
+}
+
+.page-pesquisa .action-topics .action-section-heading h2 {
+    color: #FFFFFF;
+}
+
+.page-pesquisa .action-topic {
+    background: #203F5D;
+    border-color: rgba(131, 197, 209, .2);
+}
+
+.page-pesquisa .action-topic:hover {
+    background: #245B78;
+    border-color: #83C5D1;
+}
+
+.page-pesquisa .action-topic > span {
+    color: #83C5D1;
+}
+
+.page-pesquisa .action-topic .topic-symbol {
+    color: #83C5D1;
+}
+
+.page-pesquisa .action-topic h3 {
+    color: #FFFFFF;
+}
+
+.page-pesquisa .action-topic p {
+    color: #D0E0E8;
+}
+
+/* PROJETOS DE PESQUISA */
+
+.page-pesquisa .pesquisa-publicacoes {
+    background: #D8EDF0;
+}
+
+.page-pesquisa .pesquisa-publicacoes .section-index {
+    color: #245B78;
+}
+
+.page-pesquisa .pesquisa-publicacoes h2 {
+    color: #142D49;
+}
+
+.page-pesquisa .pesquisa-publicacoes .action-section-heading p {
+    color: #596B75;
+}
+
+.page-pesquisa .pesquisa-card {
+    background: #FFFFFF;
+    border-color: #BDD5DC;
+    border-bottom: 3px solid #245B78;
+}
+
+.page-pesquisa .pesquisa-card:hover {
+    border-bottom-color: #CC582C;
+}
+
+.page-pesquisa .pesquisa-card-area {
+    color: #245B78;
+}
+
+.page-pesquisa .pesquisa-card-content h3 {
+    color: #142D49;
+}
+
+.page-pesquisa .pesquisa-card-content p {
+    color: #596B75;
+}
+
+.page-pesquisa .pesquisa-card-link {
+    color: #245B78;
+}
+
+.page-pesquisa .pesquisa-card-link:hover {
+    color: #CC582C;
+}
+
+.page-pesquisa .pesquisa-estado {
+    color: #245B78;
+}
+
+/* PRODUÇÃO ACADÊMICA */
+
+.page-pesquisa .research-publications {
+    background: #203F5D;
+}
+
+.page-pesquisa .research-publications .section-index {
+    color: #83C5D1;
+}
+
+.page-pesquisa .research-publications h2 em {
+    color: #83C5D1;
+}
+
+.page-pesquisa .research-publications p {
+    color: #D0E0E8;
+}
+
+.page-pesquisa .research-publications .button-primary {
+    background: #CC582C;
+    color: #FFFFFF;
+}
+
+.page-pesquisa .research-publications .button-primary:hover {
+    background: #A94322;
+}
+
+/* ENCERRAMENTO */
+
+.page-pesquisa .action-closing {
+    background: #EDF2F3;
+}
+
+.page-pesquisa .action-closing .section-index {
+    color: #245B78;
+}
+
+.page-pesquisa .action-closing h2 {
+    color: #142D49;
+}
+
+.page-pesquisa .action-closing .button-primary {
+    background: #245B78;
+}
+
+.page-pesquisa .action-closing .button-primary:hover {
+    background: #142D49;
+}
