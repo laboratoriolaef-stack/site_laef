@@ -524,3 +524,163 @@
     }
 
 }
+
+/* ==========================================
+   LAEF — IDENTIDADE VISUAL: SOBRE
+========================================== */
+
+.page-sobre {
+    --about-purple: #625879;
+    --about-purple-dark: #403A53;
+    --about-purple-light: #B8ADC9;
+    --about-sand: #F1E8DF;
+    --about-sand-dark: #E5D8CB;
+}
+
+/* APRESENTAÇÃO */
+
+.page-sobre .about-hero {
+    background: #403A53;
+}
+
+.page-sobre .about-hero-grid {
+    background-image:
+        linear-gradient(rgba(184, 173, 201, .08) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(184, 173, 201, .08) 1px, transparent 1px);
+}
+
+.page-sobre .about-hero-text h1 span {
+    color: #E99575;
+}
+
+.page-sobre .about-hero-text .eyebrow {
+    color: #E99575;
+}
+
+.page-sobre .about-hero-text p {
+    color: #D8D1DF;
+}
+
+.page-sobre .about-hero-footer {
+    border-color: rgba(184, 173, 201, .25);
+    color: #B8ADC9;
+}
+
+/* QUEM SOMOS */
+
+.page-sobre .who-we-are {
+    background: #F1E8DF;
+}
+
+.page-sobre .who-heading h2 em {
+    color: #80658D;
+}
+
+.page-sobre .who-content p {
+    color: #655D68;
+}
+
+.page-sobre .who-content .who-lead {
+    color: #403A53;
+}
+
+/* PROPÓSITO */
+
+.page-sobre .purpose {
+    background: #403A53;
+}
+
+.page-sobre .purpose-heading .section-index {
+    color: #E99575;
+}
+
+.page-sobre .purpose-heading h2 em {
+    color: #B8ADC9;
+}
+
+.page-sobre .purpose-card {
+    background: #514A66;
+    border-color: rgba(184, 173, 201, .2);
+}
+
+.page-sobre .purpose-card:hover {
+    background: #625879;
+    border-color: #E99575;
+}
+
+.page-sobre .purpose-number,
+.page-sobre .purpose-symbol {
+    color: #E99575;
+}
+
+.page-sobre .purpose-card p {
+    color: #DDD7E3;
+}
+
+/* ATUAÇÃO ACADÊMICA */
+
+.page-sobre .academic {
+    background: #F1E8DF;
+}
+
+.page-sobre .academic-heading h2 em {
+    color: #80658D;
+}
+
+.page-sobre .academic-content > p {
+    color: #655D68;
+}
+
+.page-sobre .academic-item {
+    border-color: rgba(64, 58, 83, .2);
+}
+
+.page-sobre .academic-item > span:first-child,
+.page-sobre .academic-arrow {
+    color: #80658D;
+}
+
+/* VÍNCULO INSTITUCIONAL */
+
+.page-sobre .institution {
+    background: #625879;
+}
+
+.page-sobre .institution .section-index,
+.page-sobre .institution h2 em {
+    color: #E99575;
+}
+
+.page-sobre .institution-content > p {
+    color: #E0DAE6;
+}
+
+.page-sobre .institution-details {
+    border-color: rgba(255, 255, 255, .22);
+}
+
+.page-sobre .institution-details span {
+    color: #E9B49F;
+}
+
+/* ENCERRAMENTO */
+
+.page-sobre .about-closing {
+    background: #E5D8CB;
+}
+
+.page-sobre .closing-content .section-index {
+    color: #80658D;
+}
+
+.page-sobre .closing-content h2 em {
+    color: #80658D;
+}
+
+.page-sobre .closing-content .button-primary {
+    background: #625879;
+}
+
+.page-sobre .closing-content .button-primary:hover {
+    background: #403A53;
+}

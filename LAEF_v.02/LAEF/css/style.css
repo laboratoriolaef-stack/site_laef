@@ -5,14 +5,37 @@
 ========================================== */
 
 :root {
-    --navy: #101f35;
-    --navy-light: #192d49;
-    --blue: #537da5;
-    --white: #FFFFFF;
-    --paper: #f8f8f8;
-    --gray: #777e87;
-    --border: #e5e7e9;
+    /* IDENTIDADE INSTITUCIONAL */
+    --orange: #CC582C;
+    --orange-dark: #A94322;
+    --orange-light: #E99575;
 
+    /* AZUIS */
+    --navy: #142D49;
+    --navy-light: #203F5D;
+    --blue: #356B91;
+    --blue-light: #A9C8DC;
+    --blue-pale: #E7EDF1;
+
+    /* CORES COMPLEMENTARES */
+    --green: #548477;
+    --purple: #80658D;
+    --mustard: #C18B45;
+    --wine: #854B55;
+    --red: #A95152;
+
+    /* FUNDOS */
+    --white: #FFFFFF;
+    --paper: #F5F3EF;
+    --paper-blue: #E7EDF1;
+    --paper-warm: #F1E8DF;
+
+    /* TEXTOS E BORDAS */
+    --gray: #777E87;
+    --text-muted: #64717D;
+    --border: #DFE3E5;
+
+    /* TIPOGRAFIA */
     --font-main: 'DM Sans', sans-serif;
     --font-editorial: 'Playfair Display', serif;
 
@@ -877,4 +900,682 @@ button {
 .admin-access:hover {
     color: #A9C4DD;
     opacity: 1;
+}
+
+/* ==========================================
+   LAEF — IDENTIDADE DA PÁGINA INICIAL
+========================================== */
+
+/* HERO — IDENTIDADE PRINCIPAL */
+.page-home .hero {
+    background: var(--navy);
+}
+
+.page-home .hero h1 span {
+    color: var(--orange-light);
+}
+
+.page-home .eyebrow {
+    color: var(--orange-light);
+}
+
+.page-home .button-primary {
+    background: var(--orange);
+    color: var(--white);
+}
+
+.page-home .button-primary:hover {
+    background: var(--orange-dark);
+}
+
+.page-home .button-secondary {
+    border-color: var(--blue-light);
+}
+
+.page-home .button-secondary:hover {
+    color: var(--orange-light);
+}
+
+/* SOBRE — FUNDO CLARO E ACOLHEDOR */
+.page-home .about {
+    background: var(--paper);
+}
+
+.page-home .about .section-index {
+    color: var(--orange);
+}
+
+/* ÁREAS DE ATUAÇÃO — AZUL CLARO */
+.page-home .areas {
+    background: var(--blue-pale);
+}
+
+.page-home .areas .section-index {
+    color: var(--orange);
+}
+
+.page-home .areas .section-top h2 {
+    color: var(--navy);
+}
+
+.page-home .areas .section-top > p {
+    color: var(--text-muted);
+}
+
+.page-home .area-card {
+    background: var(--white);
+    color: var(--navy);
+    border: 1px solid var(--border);
+    border-top: 4px solid var(--blue);
+}
+
+.page-home .area-card:nth-child(2) {
+    border-top-color: var(--orange);
+}
+
+.page-home .area-card:nth-child(3) {
+    border-top-color: var(--green);
+}
+
+.page-home .area-card:hover {
+    background: var(--white);
+    border-color: var(--blue-light);
+    transform: translateY(-6px);
+}
+
+.page-home .area-number {
+    color: var(--gray);
+}
+
+.page-home .area-icon {
+    color: var(--blue);
+}
+
+.page-home .area-card:nth-child(2) .area-icon {
+    color: var(--orange);
+}
+
+.page-home .area-card:nth-child(3) .area-icon {
+    color: var(--green);
+}
+
+.page-home .area-card h3 {
+    color: var(--navy);
+}
+
+.page-home .area-card p {
+    color: var(--text-muted);
+}
+
+.page-home .card-arrow {
+    color: var(--orange);
+}
+
+/* DESTAQUES — FUNDO AREIA */
+.page-home .highlights {
+    background: var(--paper-warm);
+}
+
+.page-home .highlights .section-index {
+    color: var(--orange-dark);
+}
+
+/* EQUIPE — AZUL PROFUNDO */
+.page-home .team {
+    background: var(--navy-light);
+}
+
+.page-home .team .section-index {
+    color: var(--orange-light);
+}
+
+.page-home .team h2 em {
+    color: var(--orange-light);
+}
+
+.page-home .team .button-primary {
+    background: var(--orange);
+    color: var(--white);
+}
+
+.page-home .team .button-primary:hover {
+    background: var(--orange-dark);
+}
+
+/* RODAPÉ */
+.page-home .footer {
+    background: #10253C;
+}
+
+.page-home .footer-brand > strong span {
+    color: var(--orange-light);
+}
+
+
+/* ==========================================
+   LAEF — IDENTIDADE DA PÁGINA ENSINO
+========================================== */
+
+/* HERO — AZUL COM DESTAQUES LARANJAS */
+.page-ensino .action-hero {
+    background: #142D49;
+}
+
+.page-ensino .action-hero-content h1 span {
+    color: #E99575;
+}
+
+.page-ensino .action-hero .eyebrow {
+    color: #E99575;
+}
+
+.page-ensino .action-hero-number span {
+    color: rgba(204, 88, 44, .30);
+}
+
+.page-ensino .action-hero-number small {
+    color: #A9C8DC;
+}
+
+.page-ensino .action-hero-footer {
+    border-color: rgba(169, 200, 220, .25);
+    color: #A9C8DC;
+}
+
+/* INTRODUÇÃO — PAPEL CLARO */
+.page-ensino .action-intro {
+    background: #F5F3EF;
+}
+
+.page-ensino .action-intro-grid h2 em {
+    color: #CC582C;
+}
+
+.page-ensino .action-intro-text .action-lead {
+    color: #142D49;
+}
+
+/* EIXOS DE ATUAÇÃO — AZUL */
+.page-ensino .action-topics {
+    background: #203F5D;
+}
+
+.page-ensino .action-section-heading .section-index {
+    color: #E99575;
+}
+
+.page-ensino .action-topic {
+    background: #142D49;
+    border-color: rgba(169, 200, 220, .18);
+    border-top: 3px solid #356B91;
+}
+
+.page-ensino .action-topic:nth-child(2) {
+    border-top-color: #CC582C;
+}
+
+.page-ensino .action-topic:nth-child(3) {
+    border-top-color: #A9C8DC;
+}
+
+.page-ensino .action-topic:hover {
+    background: #294D6B;
+    border-color: #E99575;
+}
+
+.page-ensino .topic-symbol {
+    color: #E99575;
+}
+
+/* PUBLICAÇÕES DE ENSINO */
+.page-ensino .ensino-publicacoes {
+    background: #E7EDF1;
+}
+
+.page-ensino .ensino-publicacoes .section-index {
+    color: #CC582C;
+}
+
+.page-ensino .ensino-card {
+    background: #FFFFFF;
+    border-color: #D5DEE5;
+    border-top: 3px solid #356B91;
+}
+
+.page-ensino .ensino-card:nth-child(2n) {
+    border-top-color: #CC582C;
+}
+
+.page-ensino .ensino-card-category {
+    color: #CC582C;
+}
+
+.page-ensino .ensino-card-link {
+    background: #142D49;
+}
+
+.page-ensino .ensino-card-link:hover {
+    background: #CC582C;
+}
+
+.page-ensino .ensino-busca input:focus,
+.page-ensino .ensino-filtro select:focus {
+    border-color: #CC582C;
+    box-shadow: 0 0 0 3px rgba(204, 88, 44, .13);
+}
+
+/* ENCERRAMENTO */
+.page-ensino .action-closing {
+    background: #F1E8DF;
+}
+
+.page-ensino .action-closing .section-index {
+    color: #CC582C;
+}
+
+.page-ensino .action-closing .button-primary {
+    background: #CC582C;
+}
+
+.page-ensino .action-closing .button-primary:hover {
+    background: #A94322;
+}
+
+
+/* ==========================================
+   LAEF — IDENTIDADE DA PÁGINA EQUIPE
+========================================== */
+
+.page-equipe {
+    --team-green: #548477;
+    --team-green-dark: #365F55;
+    --team-green-light: #A8C8B8;
+    --team-green-pale: #E8F0EB;
+}
+
+/* HERO */
+.page-equipe .content-hero {
+    background: #183B3B;
+}
+
+.page-equipe .content-hero-grid {
+    background-image:
+        linear-gradient(rgba(168, 200, 184, .07) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(168, 200, 184, .07) 1px, transparent 1px);
+}
+
+.page-equipe .content-hero-content h1 span {
+    color: #A8C8B8;
+}
+
+.page-equipe .content-hero-content .eyebrow {
+    color: #E99575;
+}
+
+.page-equipe .content-hero-content p {
+    color: #D0DFD8;
+}
+
+.page-equipe .content-hero-footer {
+    border-color: rgba(168, 200, 184, .25);
+    color: #A8C8B8;
+}
+
+/* INTRODUÇÃO */
+.page-equipe .team-intro {
+    background: #E8F0EB;
+}
+
+.page-equipe .team-intro .section-index {
+    color: #548477;
+}
+
+.page-equipe .team-intro h2 em {
+    color: #548477;
+}
+
+.page-equipe .team-intro-grid > div:last-child p {
+    color: #52665E;
+}
+
+/* CATEGORIAS CLARAS */
+.page-equipe .team-category:not(.team-category-dark) {
+    background: #F5F3EF;
+}
+
+.page-equipe .team-category:not(.team-category-dark)
+.team-category-heading .section-index {
+    color: #548477;
+}
+
+.page-equipe .team-category:not(.team-category-dark)
+.team-category-heading h2 {
+    color: #183B3B;
+}
+
+.page-equipe .team-category:not(.team-category-dark)
+.team-category-number {
+    color: rgba(84, 132, 119, .18);
+}
+
+/* CATEGORIAS ESCURAS */
+.page-equipe .team-category-dark {
+    background: #183B3B;
+}
+
+.page-equipe .team-category-dark
+.team-category-heading .section-index {
+    color: #A8C8B8;
+}
+
+.page-equipe .team-category-dark
+.team-category-number {
+    color: rgba(168, 200, 184, .20);
+}
+
+/* CARTÕES */
+.page-equipe .team-card {
+    border-color: #D8E4DC;
+    border-bottom: 3px solid #548477;
+}
+
+.page-equipe .team-card:hover {
+    border-bottom-color: #CC582C;
+}
+
+.page-equipe .team-card-image {
+    background: #DCE9E0;
+}
+
+.page-equipe .team-card-info > span {
+    color: #548477;
+}
+
+.page-equipe .team-card-info h3 {
+    color: #183B3B;
+}
+
+.page-equipe .team-card-info p {
+    color: #64746B;
+}
+
+.page-equipe .team-card-link {
+    color: #548477;
+}
+
+.page-equipe .team-card-link:hover {
+    color: #CC582C;
+}
+
+/* CARTÕES NAS SEÇÕES ESCURAS */
+.page-equipe .team-category-dark .team-card {
+    background: #244B46;
+    border-color: rgba(168, 200, 184, .20);
+    border-bottom: 3px solid #548477;
+}
+
+.page-equipe .team-category-dark .team-card-info > span {
+    color: #A8C8B8;
+}
+
+.page-equipe .team-category-dark .team-card-info h3 {
+    color: #FFFFFF;
+}
+
+.page-equipe .team-category-dark .team-card-link {
+    color: #A8C8B8;
+}
+
+.page-equipe .team-category-dark .team-card-link:hover {
+    color: #E99575;
+}
+
+/* ESTADO VAZIO */
+.page-equipe .team-empty {
+    border-color: rgba(84, 132, 119, .35);
+    background: rgba(84, 132, 119, .04);
+}
+
+.page-equipe .team-empty > span {
+    color: #548477;
+}
+
+.page-equipe .team-category-dark .team-empty {
+    border-color: rgba(168, 200, 184, .35);
+    background: rgba(168, 200, 184, .04);
+}
+
+.page-equipe .team-category-dark .team-empty > span {
+    color: #A8C8B8;
+}
+
+/* ENCERRAMENTO */
+.page-equipe .team-closing {
+    background: #E8F0EB;
+}
+
+.page-equipe .team-closing .section-index {
+    color: #548477;
+}
+
+.page-equipe .team-closing h2 {
+    color: #183B3B;
+}
+
+.page-equipe .team-closing .button-primary {
+    background: #548477;
+    color: #FFFFFF;
+}
+
+.page-equipe .team-closing .button-primary:hover {
+    background: #365F55;
+}
+
+
+/* ==========================================
+   LAEF — IDENTIDADE VISUAL: PESQUISA
+========================================== */
+
+.page-pesquisa {
+    --research-blue: #245B78;
+    --research-blue-dark: #142D49;
+    --research-cyan: #83C5D1;
+    --research-cyan-light: #D8EDF0;
+    --research-paper: #EDF2F3;
+}
+
+/* HERO */
+
+.page-pesquisa .research-hero {
+    background: #142D49;
+}
+
+.page-pesquisa .action-hero-grid {
+    background-image:
+        linear-gradient(rgba(131, 197, 209, .08) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(131, 197, 209, .08) 1px, transparent 1px);
+}
+
+.page-pesquisa .action-hero-content .eyebrow {
+    color: #83C5D1;
+}
+
+.page-pesquisa .action-hero-content h1 span {
+    color: #CC582C;
+}
+
+.page-pesquisa .action-hero-content p {
+    color: #D0E0E8;
+}
+
+.page-pesquisa .action-hero-number {
+    color: #83C5D1;
+}
+
+.page-pesquisa .action-hero-footer {
+    border-color: rgba(131, 197, 209, .25);
+    color: #83C5D1;
+}
+
+/* APRESENTAÇÃO */
+
+.page-pesquisa .action-intro {
+    background: #EDF2F3;
+}
+
+.page-pesquisa .action-intro .section-index {
+    color: #245B78;
+}
+
+.page-pesquisa .action-intro h2 em {
+    color: #245B78;
+}
+
+.page-pesquisa .action-intro-text p {
+    color: #596B75;
+}
+
+.page-pesquisa .action-intro-text .action-lead {
+    color: #142D49;
+}
+
+/* EIXOS DE PESQUISA */
+
+.page-pesquisa .action-topics {
+    background: #142D49;
+}
+
+.page-pesquisa .action-topics .section-index {
+    color: #83C5D1;
+}
+
+.page-pesquisa .action-topics .action-section-heading h2 {
+    color: #FFFFFF;
+}
+
+.page-pesquisa .action-topic {
+    background: #203F5D;
+    border-color: rgba(131, 197, 209, .2);
+}
+
+.page-pesquisa .action-topic:hover {
+    background: #245B78;
+    border-color: #83C5D1;
+}
+
+.page-pesquisa .action-topic > span {
+    color: #83C5D1;
+}
+
+.page-pesquisa .action-topic .topic-symbol {
+    color: #83C5D1;
+}
+
+.page-pesquisa .action-topic h3 {
+    color: #FFFFFF;
+}
+
+.page-pesquisa .action-topic p {
+    color: #D0E0E8;
+}
+
+/* PROJETOS DE PESQUISA */
+
+.page-pesquisa .pesquisa-publicacoes {
+    background: #D8EDF0;
+}
+
+.page-pesquisa .pesquisa-publicacoes .section-index {
+    color: #245B78;
+}
+
+.page-pesquisa .pesquisa-publicacoes h2 {
+    color: #142D49;
+}
+
+.page-pesquisa .pesquisa-publicacoes .action-section-heading p {
+    color: #596B75;
+}
+
+.page-pesquisa .pesquisa-card {
+    background: #FFFFFF;
+    border-color: #BDD5DC;
+    border-bottom: 3px solid #245B78;
+}
+
+.page-pesquisa .pesquisa-card:hover {
+    border-bottom-color: #CC582C;
+}
+
+.page-pesquisa .pesquisa-card-area {
+    color: #245B78;
+}
+
+.page-pesquisa .pesquisa-card-content h3 {
+    color: #142D49;
+}
+
+.page-pesquisa .pesquisa-card-content p {
+    color: #596B75;
+}
+
+.page-pesquisa .pesquisa-card-link {
+    color: #245B78;
+}
+
+.page-pesquisa .pesquisa-card-link:hover {
+    color: #CC582C;
+}
+
+.page-pesquisa .pesquisa-estado {
+    color: #245B78;
+}
+
+/* PRODUÇÃO ACADÊMICA */
+
+.page-pesquisa .research-publications {
+    background: #203F5D;
+}
+
+.page-pesquisa .research-publications .section-index {
+    color: #83C5D1;
+}
+
+.page-pesquisa .research-publications h2 em {
+    color: #83C5D1;
+}
+
+.page-pesquisa .research-publications p {
+    color: #D0E0E8;
+}
+
+.page-pesquisa .research-publications .button-primary {
+    background: #CC582C;
+    color: #FFFFFF;
+}
+
+.page-pesquisa .research-publications .button-primary:hover {
+    background: #A94322;
+}
+
+/* ENCERRAMENTO */
+
+.page-pesquisa .action-closing {
+    background: #EDF2F3;
+}
+
+.page-pesquisa .action-closing .section-index {
+    color: #245B78;
+}
+
+.page-pesquisa .action-closing h2 {
+    color: #142D49;
+}
+
+.page-pesquisa .action-closing .button-primary {
+    background: #245B78;
+}
+
+.page-pesquisa .action-closing .button-primary:hover {
+    background: #142D49;
 }

@@ -1241,3 +1241,420 @@
 
 }
 
+
+/* ==========================================
+   LAEF — IDENTIDADE VISUAL: MATERIAIS
+========================================== */
+
+.page-materiais {
+    --materials-gold: #C18B45;
+    --materials-gold-dark: #94652F;
+    --materials-gold-light: #E5C28C;
+    --materials-gold-pale: #F3E8D5;
+    --materials-blue: #284D68;
+    --materials-blue-dark: #19364F;
+    --materials-blue-light: #A9C8D5;
+}
+
+/* HERO */
+
+.page-materiais .content-hero {
+    background: #19364F;
+}
+
+.page-materiais .content-hero-grid {
+    background-image:
+        linear-gradient(rgba(229, 194, 140, .08) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(229, 194, 140, .08) 1px, transparent 1px);
+}
+
+.page-materiais .content-hero-content .eyebrow {
+    color: #E5C28C;
+}
+
+.page-materiais .content-hero-content h1 span {
+    color: #E5C28C;
+}
+
+.page-materiais .content-hero-content p {
+    color: #D2DEE5;
+}
+
+.page-materiais .content-hero-footer {
+    border-color: rgba(229, 194, 140, .25);
+    color: #E5C28C;
+}
+
+/* INTRODUÇÃO */
+
+.page-materiais .materials-intro {
+    background: #F3E8D5;
+}
+
+.page-materiais .materials-intro .section-index {
+    color: #94652F;
+}
+
+.page-materiais .materials-intro h2 {
+    color: #19364F;
+}
+
+.page-materiais .materials-intro h2 em {
+    color: #B17B39;
+}
+
+.page-materiais .materials-intro-grid > div:last-child p {
+    color: #665F54;
+}
+
+/* BIBLIOTECA */
+
+.page-materiais .materials-library {
+    background: #284D68;
+}
+
+.page-materiais .materials-heading .section-index,
+.page-materiais .materials-label {
+    color: #E5C28C;
+}
+
+.page-materiais .materials-heading h2 {
+    color: #FFFFFF;
+}
+
+/* PESQUISA */
+
+.page-materiais .materials-search {
+    background: #19364F;
+    border-color: rgba(229, 194, 140, .25);
+}
+
+.page-materiais .materials-search > span {
+    color: #E5C28C;
+}
+
+.page-materiais .materials-search input {
+    color: #FFFFFF;
+}
+
+.page-materiais .materials-search input::placeholder {
+    color: #B9C9D2;
+}
+
+/* FILTROS */
+
+.page-materiais .material-filter {
+    color: #D2DEE5;
+    border-color: rgba(229, 194, 140, .3);
+}
+
+.page-materiais .material-filter:hover,
+.page-materiais .material-filter.active {
+    background: #E5C28C;
+    color: #19364F;
+    border-color: #E5C28C;
+}
+
+/* CARTÕES */
+
+.page-materiais .material-card {
+    background: #19364F;
+    border-color: rgba(229, 194, 140, .2);
+}
+
+.page-materiais .material-card:hover {
+    border-color: #E5C28C;
+}
+
+.page-materiais .material-card-image {
+    background: #DCE6E8;
+}
+
+.page-materiais .material-card-image span {
+    color: #94652F;
+}
+
+.page-materiais .material-card-type {
+    color: #E5C28C;
+}
+
+.page-materiais .material-card-info h3 {
+    color: #FFFFFF;
+}
+
+.page-materiais .material-card-info p {
+    color: #D2DEE5;
+}
+
+.page-materiais .material-card-meta {
+    color: #E5C28C;
+}
+
+.page-materiais .material-card-link {
+    border-color: #E5C28C;
+    color: #FFFFFF;
+}
+
+.page-materiais .material-card-link:hover {
+    color: #E5C28C;
+}
+
+/* ESTADO VAZIO */
+
+.page-materiais .materials-empty > span {
+    color: #E5C28C;
+}
+
+.page-materiais .materials-empty h3 {
+    color: #FFFFFF;
+}
+
+.page-materiais .materials-empty p {
+    color: #D2DEE5;
+}
+
+.page-materiais .materials-count {
+    color: #E5C28C;
+}
+
+/* CONTRIBUIÇÃO */
+
+.page-materiais .materials-contribution {
+    background: #F3E8D5;
+    color: #19364F;
+}
+
+.page-materiais .contribution-content .section-index {
+    color: #94652F;
+}
+
+.page-materiais .contribution-content h2 {
+    color: #19364F;
+}
+
+.page-materiais .contribution-content p {
+    color: #665F54;
+}
+
+.page-materiais .contribution-symbol {
+    color: rgba(148, 101, 47, .17);
+}
+
+/* ENCERRAMENTO */
+
+.page-materiais .materials-closing {
+    background: #DCE6E8;
+}
+
+.page-materiais .materials-closing .section-index {
+    color: #94652F;
+}
+
+.page-materiais .materials-closing h2 {
+    color: #19364F;
+}
+
+.page-materiais .materials-closing .button-primary {
+    background: #C18B45;
+    color: #19364F;
+}
+
+.page-materiais .materials-closing .button-primary:hover {
+    background: #94652F;
+    color: #FFFFFF;
+}
+
+
+/* ==========================================
+   LAEF — IDENTIDADE VISUAL: PUBLICAÇÕES
+========================================== */
+
+.page-publicacoes {
+    --pub-wine: #854B55;
+    --pub-wine-dark: #58333E;
+    --pub-rose: #C58E91;
+    --pub-rose-light: #E8CBCD;
+    --pub-paper: #F5EFEB;
+    --pub-paper-dark: #E9DDD6;
+}
+
+/* HERO */
+
+.page-publicacoes .content-hero {
+    background: #58333E;
+}
+
+.page-publicacoes .content-hero-grid {
+    background-image:
+        linear-gradient(rgba(232, 203, 205, .08) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(232, 203, 205, .08) 1px, transparent 1px);
+}
+
+.page-publicacoes .content-hero-content h1 span {
+    color: #E8CBCD;
+}
+
+.page-publicacoes .content-hero-content .eyebrow {
+    color: #E8CBCD;
+}
+
+.page-publicacoes .content-hero-content p {
+    color: #E5D8D9;
+}
+
+.page-publicacoes .content-hero-footer {
+    border-color: rgba(232, 203, 205, .25);
+    color: #E8CBCD;
+}
+
+/* INTRODUÇÃO */
+
+.page-publicacoes .publications-intro {
+    background: #F5EFEB;
+}
+
+.page-publicacoes .publications-intro .section-index {
+    color: #854B55;
+}
+
+.page-publicacoes .publications-intro h2 {
+    color: #58333E;
+}
+
+.page-publicacoes .publications-intro h2 em {
+    color: #854B55;
+}
+
+.page-publicacoes .publications-intro-grid > div:last-child p {
+    color: #716367;
+}
+
+/* ACERVO */
+
+.page-publicacoes .publications-library {
+    background: #58333E;
+}
+
+.page-publicacoes .library-heading .section-index,
+.page-publicacoes .library-label {
+    color: #E8CBCD;
+}
+
+.page-publicacoes .library-heading h2 {
+    color: #FFFFFF;
+}
+
+/* BUSCA */
+
+.page-publicacoes .publication-search {
+    background: #70434E;
+    border-color: rgba(232, 203, 205, .25);
+}
+
+.page-publicacoes .publication-search > span {
+    color: #E8CBCD;
+}
+
+.page-publicacoes .publication-search input {
+    color: #FFFFFF;
+}
+
+.page-publicacoes .publication-search input::placeholder {
+    color: #D8BFC2;
+}
+
+.page-publicacoes .publication-controls select {
+    background-color: #70434E;
+    color: #FFFFFF;
+    border-color: rgba(232, 203, 205, .25);
+}
+
+/* FILTROS */
+
+.page-publicacoes .filter-button {
+    color: #E5D8D9;
+    border-color: rgba(232, 203, 205, .3);
+}
+
+.page-publicacoes .filter-button:hover,
+.page-publicacoes .filter-button.active {
+    background: #E8CBCD;
+    color: #58333E;
+    border-color: #E8CBCD;
+}
+
+/* LISTA DE PUBLICAÇÕES */
+
+.page-publicacoes .publication-card {
+    border-color: rgba(232, 203, 205, .2);
+}
+
+.page-publicacoes .publication-card:hover {
+    background: rgba(232, 203, 205, .07);
+}
+
+.page-publicacoes .publication-year {
+    color: #E8CBCD;
+}
+
+.page-publicacoes .publication-type {
+    color: #E8CBCD;
+}
+
+.page-publicacoes .publication-card h3 {
+    color: #FFFFFF;
+}
+
+.page-publicacoes .publication-authors {
+    color: #D8C9CB;
+}
+
+.page-publicacoes .publication-link {
+    color: #E8CBCD;
+}
+
+.page-publicacoes .publication-link:hover {
+    color: #E99575;
+}
+
+/* ESTADO VAZIO E CONTAGEM */
+
+.page-publicacoes .publication-empty > span {
+    color: #E8CBCD;
+}
+
+.page-publicacoes .publication-empty h3 {
+    color: #FFFFFF;
+}
+
+.page-publicacoes .publication-empty p {
+    color: #D8C9CB;
+}
+
+.page-publicacoes .publication-count {
+    color: #E8CBCD;
+}
+
+/* ENCERRAMENTO */
+
+.page-publicacoes .publication-closing {
+    background: #E9DDD6;
+}
+
+.page-publicacoes .publication-closing .section-index {
+    color: #854B55;
+}
+
+.page-publicacoes .publication-closing h2 {
+    color: #58333E;
+}
+
+.page-publicacoes .publication-closing .button-primary {
+    background: #854B55;
+    color: #FFFFFF;
+}
+
+.page-publicacoes .publication-closing .button-primary:hover {
+    background: #58333E;
+}
+
