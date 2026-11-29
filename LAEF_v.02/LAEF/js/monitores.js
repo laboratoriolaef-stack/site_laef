@@ -1,0 +1,159 @@
+
+import { supabase } from "../adm/js/config.js";
+
+// ==========================================
+// LAEF — HORÁRIOS DOS MONITORES
+// ==========================================
+
+const listaMonitores = document.getElementById("monitores-lista");
+const filtroDia = document.getElementById("filtro-dia");
+
+const dias = [
+    "segunda",
+    "terca",
+    "quarta",
+    "quinta",
+    "sexta",
+    "sabado"
+];
+
+// ==========================================
+// CARREGAR MONITORES DO SUPABASE
+// ==========================================
+
+async function carregarMonitores() {
+
+    listaMonitores.innerHTML = `
+        <tr>
+            <td colspan="7">Carregando horários...</td>
+        </tr>
+    `;
+
+    const { data, error } = await supabase
+        .from("monitores")
+        .select("nome, segunda, terca, quarta, quinta, sexta, sabado, ordem")
+        .eq("status", "publicado")
+        .order("ordem", { ascending: true })
+        .order("nome", { ascending: true });
+
+    if (error) {
+        console.error("Erro ao carregar monitores:", error);
+
+        listaMonitores.innerHTML = `
+            <tr>
+                <td colspan="7">
+                    Não foi possível carregar os horários.
+                </td>
+            </tr>
+        `;
+
+        return;
+    }
+
+    renderizarMonitores(data || []);
+}
+
+// ==========================================
+// RENDERIZAR TABELA
+// ==========================================
+
+function renderizarMonitores(monitores) {
+
+    const diaSelecionado = filtroDia.value;
+
+    listaMonitores.replaceChildren();
+
+    if (monitores.length === 0) {
+
+        const linha = document.createElement("tr");
+        const celula = document.createElement("td");
+
+        celula.colSpan = 7;
+        celula.textContent =
+            "Nenhum horário de monitor disponível no momento.";
+
+        linha.appendChild(celula);
+        listaMonitores.appendChild(linha);
+
+        return;
+    }
+
+    monitores.forEach(monitor => {
+
+        const linha = document.createElement("tr");
+
+        const nome = document.createElement("td");
+        nome.textContent = monitor.nome;
+
+        linha.appendChild(nome);
+
+        dias.forEach(dia => {
+
+            const celula = document.createElement("td");
+
+            const horario =
+                diaSelecionado === "todos" ||
+                diaSelecionado === dia
+                    ? monitor[dia]
+                    : "";
+
+            if (horario) {
+                celula.textContent = horario;
+                celula.classList.add("horario-disponivel");
+            } else {
+                celula.textContent = "—";
+                celula.classList.add("horario-vazio");
+            }
+
+            linha.appendChild(celula);
+
+        });
+
+        listaMonitores.appendChild(linha);
+
+    });
+}
+
+// ==========================================
+// FILTRO POR DIA
+// ==========================================
+
+let monitoresCarregados = [];
+
+filtroDia.addEventListener("change", () => {
+    renderizarMonitores(monitoresCarregados);
+});
+
+// ==========================================
+// INICIALIZAÇÃO
+// ==========================================
+
+async function iniciar() {
+
+    const { data, error } = await supabase
+        .from("monitores")
+        .select("nome, segunda, terca, quarta, quinta, sexta, sabado, ordem")
+        .eq("status", "publicado")
+        .order("ordem", { ascending: true })
+        .order("nome", { ascending: true });
+
+    if (error) {
+        console.error("Erro ao carregar monitores:", error);
+
+        listaMonitores.innerHTML = `
+            <tr>
+                <td colspan="7">
+                    Não foi possível carregar os horários.
+                </td>
+            </tr>
+        `;
+
+        return;
+    }
+
+    monitoresCarregados = data || [];
+
+    renderizarMonitores(monitoresCarregados);
+}
+
+iniciar();

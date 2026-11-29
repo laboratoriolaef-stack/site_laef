@@ -1,0 +1,484 @@
+
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Monitores | Painel Administrativo LAEF</title>
+
+    <link rel="stylesheet" href="css/admin.css">
+</head>
+
+<body class="admin-page">
+
+    <div class="admin-layout">
+
+        <!-- MENU LATERAL -->
+
+        <aside class="admin-sidebar">
+
+            <a href="../index.html" class="admin-logo">
+                LAEF<span>.</span>
+                <small>PAINEL ADMINISTRATIVO</small>
+            </a>
+
+            <div class="sidebar-label">
+                MENU PRINCIPAL
+            </div>
+
+            <nav class="admin-nav">
+
+                <a href="dashboard.html">
+                    <span>⌂</span>
+                    Visão geral
+                </a>
+
+                <a href="equipe.html">
+                    <span>♙</span>
+                    Equipe
+                </a>
+
+                <a href="monitores.html" class="active">
+                    <span>◷</span>
+                    Monitores
+                </a>
+
+                <a href="agenda.html">
+                    <span>▦</span>
+                    Agenda
+                </a>
+
+                <a href="ensino.html">
+                    <span>∑</span>
+                    Ensino
+                </a>
+
+                <a href="pesquisa.html">
+                    <span>⚛</span>
+                    Pesquisa
+                </a>
+
+                <a href="extensao.html">
+                    <span>◇</span>
+                    Extensão
+                </a>
+
+                <a href="publicacoes.html">
+                    <span>▤</span>
+                    Publicações
+                </a>
+
+                <a href="materiais.html">
+                    <span>⌘</span>
+                    Materiais e experimentos
+                </a>
+
+                <a href="destaques.html">
+                    <span>✧</span>
+                    Destaques
+                </a>
+
+            </nav>
+
+            <div class="sidebar-bottom">
+
+                <a href="../monitores.html">
+                    ↗ Visualizar horários
+                </a>
+
+                <button id="logout-button">
+                    Sair do painel
+                    <span>↗</span>
+                </button>
+
+            </div>
+
+        </aside>
+
+
+        <!-- CONTEÚDO PRINCIPAL -->
+
+        <main class="admin-main">
+
+            <header class="admin-header">
+
+                <div>
+                    <span class="admin-eyebrow">
+                        LAEF / ADMINISTRAÇÃO / MONITORES
+                    </span>
+
+                    <h1>
+                        Horários dos <em>monitores.</em>
+                    </h1>
+                </div>
+
+                <div class="admin-user">
+
+                    <span class="user-symbol" id="admin-initial">
+                        A
+                    </span>
+
+                    <div>
+                        <strong id="admin-name">
+                            Administrador
+                        </strong>
+
+                        <small>Administrador LAEF</small>
+                    </div>
+
+                </div>
+
+            </header>
+
+
+            <!-- INTRODUÇÃO -->
+
+            <section class="module-intro">
+
+                <span class="section-index">
+                    MÓDULO / ATENDIMENTO
+                </span>
+
+                <h2>
+                    Quando os monitores
+                    <em>estão no laboratório.</em>
+                </h2>
+
+                <p>
+                    Cadastre os monitores e organize os dias
+                    e horários em que cada um estará presente
+                    no Laboratório de Atividades e Estudos em Física.
+                </p>
+
+            </section>
+
+
+            <!-- INDICADORES -->
+
+            <section class="module-statistics">
+
+                <article class="stat-card">
+                    <span>01 / TOTAL</span>
+                    <strong id="total-monitores">—</strong>
+                    <small>Monitores cadastrados</small>
+                </article>
+
+                <article class="stat-card">
+                    <span>02 / PUBLICADOS</span>
+                    <strong id="total-publicados">—</strong>
+                    <small>Visíveis no site</small>
+                </article>
+
+                <article class="stat-card">
+                    <span>03 / RASCUNHOS</span>
+                    <strong id="total-rascunhos">—</strong>
+                    <small>Não publicados</small>
+                </article>
+
+            </section>
+
+
+            <!-- FORMULÁRIO -->
+
+            <section class="module-form-section" id="form-section">
+
+                <div class="module-heading">
+
+                    <div>
+                        <span class="section-index">
+                            01 / CADASTRO
+                        </span>
+
+                        <h2 id="form-title">
+                            Novo monitor.
+                        </h2>
+                    </div>
+
+                </div>
+
+
+                <form id="monitor-form">
+
+                    <input type="hidden" id="monitor-id">
+
+
+                    <!-- IDENTIFICAÇÃO -->
+
+                    <div class="form-group">
+
+                        <h3>Identificação</h3>
+
+                        <div class="form-grid">
+
+                            <div class="form-field form-field-full">
+
+                                <label for="nome">
+                                    Nome completo *
+                                </label>
+
+                                <input
+                                    type="text"
+                                    id="nome"
+                                    required
+                                    placeholder="Nome do monitor"
+                                >
+
+                            </div>
+
+                        </div>
+
+                    </div>
+
+
+                    <!-- HORÁRIOS -->
+
+                    <div class="form-group">
+
+                        <h3>Disponibilidade semanal</h3>
+
+                        <p>
+                            Informe os horários em que o monitor
+                            estará presente no laboratório.
+                            Deixe em branco os dias sem atendimento.
+                        </p>
+
+                        <div class="form-grid">
+
+                            <div class="form-field">
+                                <label for="segunda">Segunda-feira</label>
+                                <input type="text" id="segunda" placeholder="Ex.: 08h às 12h">
+                            </div>
+
+                            <div class="form-field">
+                                <label for="terca">Terça-feira</label>
+                                <input type="text" id="terca" placeholder="Ex.: 08h às 12h">
+                            </div>
+
+                            <div class="form-field">
+                                <label for="quarta">Quarta-feira</label>
+                                <input type="text" id="quarta" placeholder="Ex.: 14h às 17h">
+                            </div>
+
+                            <div class="form-field">
+                                <label for="quinta">Quinta-feira</label>
+                                <input type="text" id="quinta" placeholder="Ex.: 14h às 17h">
+                            </div>
+
+                            <div class="form-field">
+                                <label for="sexta">Sexta-feira</label>
+                                <input type="text" id="sexta" placeholder="Ex.: 08h às 12h">
+                            </div>
+
+                            <div class="form-field">
+                                <label for="sabado">Sábado</label>
+                                <input type="text" id="sabado" placeholder="Ex.: 08h às 11h">
+                            </div>
+
+                        </div>
+
+                    </div>
+
+
+                    <!-- ORGANIZAÇÃO -->
+
+                    <div class="form-group">
+
+                        <h3>Publicação e organização</h3>
+
+                        <div class="form-grid">
+
+                            <div class="form-field">
+
+                                <label for="ordem">
+                                    Ordem de exibição
+                                </label>
+
+                                <input
+                                    type="number"
+                                    id="ordem"
+                                    value="0"
+                                    min="0"
+                                >
+
+                            </div>
+
+                            <div class="form-field">
+
+                                <label for="status">
+                                    Situação
+                                </label>
+
+                                <select id="status" required>
+
+                                    <option value="rascunho">
+                                        Rascunho
+                                    </option>
+
+                                    <option value="publicado">
+                                        Publicado
+                                    </option>
+
+                                </select>
+
+                            </div>
+
+                        </div>
+
+                    </div>
+
+
+                    <!-- MENSAGEM -->
+
+                    <p id="form-message" class="form-message"></p>
+
+
+                    <!-- AÇÕES -->
+
+                    <div class="form-actions">
+
+                        <button
+                            type="button"
+                            id="cancel-edit"
+                            class="button-secondary"
+                            hidden
+                        >
+                            Cancelar edição
+                        </button>
+
+                        <button
+                            type="reset"
+                            class="button-secondary"
+                        >
+                            Limpar formulário
+                        </button>
+
+                        <button
+                            type="submit"
+                            id="save-monitor"
+                            class="button-primary"
+                        >
+                            Salvar monitor
+                            <span>↗</span>
+                        </button>
+
+                    </div>
+
+                </form>
+
+            </section>
+
+
+            <!-- LISTAGEM -->
+
+            <section class="module-list-section">
+
+                <div class="module-heading">
+
+                    <div>
+                        <span class="section-index">
+                            02 / GERENCIAMENTO
+                        </span>
+
+                        <h2>Monitores cadastrados.</h2>
+                    </div>
+
+                    <span id="list-status">
+                        Carregando monitores...
+                    </span>
+
+                </div>
+
+
+                <!-- FILTROS -->
+
+                <div class="list-controls">
+
+                    <input
+                        type="search"
+                        id="search-monitor"
+                        placeholder="Pesquisar monitor..."
+                    >
+
+                    <select id="filter-status">
+
+                        <option value="">
+                            Todos os status
+                        </option>
+
+                        <option value="publicado">
+                            Publicados
+                        </option>
+
+                        <option value="rascunho">
+                            Rascunhos
+                        </option>
+
+                    </select>
+
+                </div>
+
+
+                <!-- TABELA -->
+
+                <div class="table-container">
+
+                    <table class="admin-table">
+
+                        <thead>
+
+                            <tr>
+                                <th>Monitor</th>
+                                <th>Horários cadastrados</th>
+                                <th>Ordem</th>
+                                <th>Status</th>
+                                <th>Ações</th>
+                            </tr>
+
+                        </thead>
+
+                        <tbody id="monitores-list">
+
+                            <tr>
+                                <td colspan="5">
+                                    Carregando monitores...
+                                </td>
+                            </tr>
+
+                        </tbody>
+
+                    </table>
+
+                </div>
+
+                <p id="list-count" class="list-count">
+                    0 monitores encontrados
+                </p>
+
+            </section>
+
+
+            <!-- RODAPÉ -->
+
+            <footer class="admin-footer">
+
+                <span>
+                    LAEF · UFPE · CENTRO ACADÊMICO DO AGRESTE
+                </span>
+
+                <span>
+                    GERENCIAMENTO DOS MONITORES
+                </span>
+
+            </footer>
+
+        </main>
+
+    </div>
+
+
+    <script type="module" src="js/monitores.js"></script>
+
+</body>
+</html>
