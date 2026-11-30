@@ -1,0 +1,313 @@
+
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <meta name="description"
+        content="Acompanhe os eventos, encontros e atividades do LAEF.">
+
+    <title>Agenda | LAEF</title>
+
+    <!-- FONTES -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@400;500;600&display=swap"
+        rel="stylesheet">
+
+    <!-- ESTILOS -->
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/responsive.css">
+    <link rel="stylesheet" href="css/agenda.css">
+
+    <!-- JAVASCRIPT -->
+    <script src="js/main.js" defer></script>
+</head>
+
+<body class="page-agenda">
+
+    <!-- CABEÇALHO -->
+
+    <header class="header">
+
+        <div class="container header-content">
+
+            <a href="index.html" class="brand">
+
+                <div class="brand-logo">
+                    <img src="assets/img/logo.png" alt="Logo LAEF">
+                </div>
+
+                <div class="brand-text">
+                    <strong>LAEF</strong>
+                    <span>Laboratório de Ensino de Física <br> Marta Pernambuco</span>
+                </div>
+
+            </a>
+
+            <button class="menu-toggle"
+                aria-label="Abrir menu"
+                aria-expanded="false">
+
+                <span></span>
+                <span></span>
+
+            </button>
+
+           <nav class="navigation">
+                <a href="index.html">Início</a>
+                <a href="sobre.html">Sobre</a>
+                <a href="monitores.html">Horário dos Monitores</a>
+                <a href="ensino.html">Ensino</a>
+                <a href="pesquisa.html">Pesquisa</a>
+                <a href="extensao.html">Extensão</a>
+                <a href="publicacoes.html">Publicações</a>
+                <a href="materiais.html">Materiais e Experimentos</a>
+                <a href="equipe.html">Equipe</a>
+                <a href="agenda.html" class="active">Agenda</a>
+            </nav>
+
+        </div>
+
+    </header>
+
+
+    <main>
+
+        <!-- APRESENTAÇÃO -->
+
+        <section class="agenda-hero">
+
+            <div class="agenda-hero-grid"></div>
+
+            <div class="container agenda-hero-content">
+
+                <span class="eyebrow">
+                    LAEF · AGENDA DE EVENTOS DE FÍSICA
+                </span>
+
+                <h1>
+                    AGENDA DA FÍSICA>
+                </h1>
+
+                <p>
+                    Consulte as datas de eventos e atividades que envolvem o laboratório, o curso e a Física
+                </p>
+
+            </div>
+
+            <div class="agenda-hero-footer">
+                <span>EVENTOS · ENCONTROS · ATIVIDADES</span>
+                <span>UFPE · CAA</span>
+            </div>
+
+        </section>
+
+
+        <!-- CALENDÁRIO -->
+
+        <section class="agenda-calendar-section section-padding">
+
+            <div class="container">
+
+                <div class="agenda-section-heading">
+
+                    <div>
+                        <span class="section-index">01 / PROGRAMAÇÃO</span>
+                        <h2>Calendário de atividades</h2>
+                    </div>
+
+                    <p>
+                        Explore os dias e acompanhe
+                        os próximos eventos da nossa área.
+                    </p>
+
+                </div>
+
+
+                <div class="agenda-layout">
+
+                    <!-- CALENDÁRIO MENSAL -->
+
+                    <div class="calendar-panel">
+
+                        <div class="calendar-header">
+
+                            <button id="mes-anterior"
+                                class="calendar-nav"
+                                aria-label="Mês anterior">
+                                ←
+                            </button>
+
+                            <div class="calendar-current">
+                                <span id="mes-atual">Carregando...</span>
+                                <small id="ano-atual"></small>
+                            </div>
+
+                            <button id="proximo-mes"
+                                class="calendar-nav"
+                                aria-label="Próximo mês">
+                                →
+                            </button>
+
+                        </div>
+
+
+                        <div class="calendar-weekdays">
+                            <span>DOM</span>
+                            <span>SEG</span>
+                            <span>TER</span>
+                            <span>QUA</span>
+                            <span>QUI</span>
+                            <span>SEX</span>
+                            <span>SÁB</span>
+                        </div>
+
+
+                        <div class="calendar-days" id="calendario-dias">
+
+                            <div class="calendar-loading">
+                                Carregando calendário...
+                            </div>
+
+                        </div>
+
+
+                        <div class="calendar-legend">
+
+                            <span>
+                                <i class="legend-dot legend-event"></i>
+                                Dia com evento
+                            </span>
+
+                            <span>
+                                <i class="legend-dot legend-today"></i>
+                                Hoje
+                            </span>
+
+                        </div>
+
+                    </div>
+
+
+                    <!-- DESTAQUE DO DIA -->
+
+                    <aside class="calendar-details">
+
+                        <span class="section-index">
+                            02 / DIA SELECIONADO
+                        </span>
+
+                        <h3 id="data-selecionada">
+                            Selecione uma data
+                        </h3>
+
+                        <div id="eventos-dia">
+
+                            <div class="agenda-empty">
+                                <span>↗</span>
+                                <p>
+                                    Escolha um dia no calendário
+                                    para visualizar seus eventos.
+                                </p>
+                            </div>
+
+                        </div>
+
+                    </aside>
+
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- PRÓXIMOS EVENTOS -->
+
+        <section class="agenda-upcoming section-padding">
+
+            <div class="container">
+
+                <div class="agenda-section-heading">
+
+                    <div>
+                        <span class="section-index">03 / EM DESTAQUE</span>
+                        <h2>Próximos eventos</h2>
+                    </div>
+
+                    <span class="agenda-heading-note">
+                        PROGRAMAÇÃO CRONOLÓGICA
+                    </span>
+
+                </div>
+
+
+                <div class="upcoming-list" id="proximos-eventos">
+
+                    <div class="agenda-empty">
+                        <span>↗</span>
+                        <p>
+                            Carregando próximos eventos...
+                        </p>
+                    </div>
+
+                </div>
+
+            </div>
+
+        </section>
+
+    </main>
+
+
+    <!-- RODAPÉ -->
+
+    <footer class="footer">
+
+        <div class="container footer-content">
+
+            <div class="footer-brand">
+
+                <strong>LAEF</strong>
+
+                <p>
+                    Laboratório de Ensino de Física Marta Pernambuco
+                    <br>
+                    UFPE · Centro Acadêmico do Agreste
+                </p>
+
+            </div>
+
+            <a href="adm/login.html" class="admin-access">
+
+                <span>Acesso administrativo</span>
+
+            </a>
+
+            <div class="footer-bottom">
+
+                <span>
+                    © 2026 LAEF. Todos os direitos reservados.
+                </span>
+
+                <span>
+                    Caruaru · Pernambuco · Brasil
+                </span>
+
+            </div>
+
+        </div>
+
+    </footer>
+
+
+    <!-- SCRIPTS -->
+
+    <script type="module" src="js/agenda.js"></script>
+
+</body>
+</html>
