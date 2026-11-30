@@ -1,0 +1,1581 @@
+
+/* ==========================================
+   LAEF — IDENTIDADE VISUAL
+   Minimalista editorial
+========================================== */
+
+:root {
+    /* IDENTIDADE INSTITUCIONAL */
+    --orange: #CC582C;
+    --orange-dark: #A94322;
+    --orange-light: #E99575;
+
+    /* AZUIS */
+    --navy: #142D49;
+    --navy-light: #203F5D;
+    --blue: #356B91;
+    --blue-light: #A9C8DC;
+    --blue-pale: #E7EDF1;
+
+    /* CORES COMPLEMENTARES */
+    --green: #548477;
+    --purple: #80658D;
+    --mustard: #C18B45;
+    --wine: #854B55;
+    --red: #A95152;
+
+    /* FUNDOS */
+    --white: #FFFFFF;
+    --paper: #F5F3EF;
+    --paper-blue: #E7EDF1;
+    --paper-warm: #F1E8DF;
+
+    /* TEXTOS E BORDAS */
+    --gray: #777E87;
+    --text-muted: #64717D;
+    --border: #DFE3E5;
+
+    /* TIPOGRAFIA */
+    --font-main: 'DM Sans', sans-serif;
+    --font-editorial: 'Playfair Display', serif;
+
+    --container: 1200px;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    font-family: var(--font-main);
+    color: var(--navy);
+    background: var(--paper);
+    line-height: 1.6;
+}
+
+a {
+    text-decoration: none;
+    color: inherit;
+}
+
+button {
+    font: inherit;
+}
+
+.container {
+    width: min(90%, var(--container));
+    margin: auto;
+}
+
+.section-padding {
+    padding: 110px 0;
+}
+
+
+/* ==========================================
+   CABEÇALHO
+========================================== */
+
+.header {
+    width: 100%;
+    background: var(--white);
+    border-bottom: 1px solid var(--border);
+    position: relative;
+    z-index: 100;
+}
+
+.header-content {
+    min-height: 90px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+}
+
+.brand {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.brand-symbol {
+    width: 43px;
+    height: 43px;
+    color: var(--navy);
+}
+
+.brand-symbol svg {
+    width: 100%;
+    height: 100%;
+}
+
+.brand-text {
+    display: flex;
+    flex-direction: column;
+}
+
+.brand-text strong {
+    font-size: 23px;
+    letter-spacing: 2px;
+    line-height: 1.2;
+}
+
+.brand-text span {
+    font-size: 9px;
+    color: var(--gray);
+    letter-spacing: .3px;
+}
+
+.navigation {
+    display: flex;
+    align-items: center;
+    gap: 27px;
+}
+
+.navigation a {
+    font-size: 12px;
+    font-weight: 500;
+    color: #596473;
+    transition: .3s;
+}
+
+.navigation a:hover,
+.navigation a.active {
+    color: var(--navy);
+}
+
+.navigation a.active {
+    font-weight: 700;
+}
+
+
+.logo {
+    display: flex;
+    align-items: center;
+    text-decoration: none;
+}
+
+.logo img {
+    width: 700px;
+    height: 700px;
+    object-fit: contain;
+}
+
+/* LOGO DO CABEÇALHO */
+.brand-logo img {
+    width: 55px;
+    height: 55px;
+    object-fit: contain;
+}
+
+/* ==========================================
+   MENU MOBILE
+========================================== */
+
+.menu-toggle {
+    display: none;
+    background: none;
+    border: none;
+    cursor: pointer;
+}
+
+
+/* ==========================================
+   HERO
+========================================== */
+
+.hero {
+    min-height: 660px;
+    background: var(--navy);
+    color: var(--white);
+    position: relative;
+    overflow: hidden;
+    display: flex;
+    align-items: center;
+}
+
+.hero-grid {
+    position: absolute;
+    inset: 0;
+
+    background-image:
+        linear-gradient(rgba(255,255,255,.035) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(255,255,255,.035) 1px, transparent 1px);
+
+    background-size: 65px 65px;
+
+    mask-image: linear-gradient(
+        to right,
+        transparent,
+        black 35%,
+        black
+    );
+}
+
+.hero-content {
+    display: grid;
+    grid-template-columns: 1.1fr .9fr;
+    align-items: center;
+    gap: 50px;
+    position: relative;
+    z-index: 2;
+    padding-top: 65px;
+    padding-bottom: 85px;
+}
+
+.eyebrow,
+.section-index {
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 2px;
+    color: #8da9c4;
+}
+
+.hero h1 {
+    font-family: var(--font-editorial);
+    font-size: clamp(43px, 5.2vw, 68px);
+    font-weight: 400;
+    line-height: 1.12;
+    max-width: 650px;
+    margin: 28px 0;
+}
+
+.hero h1 span {
+    color: #91b3d2;
+    font-style: italic;
+}
+
+.hero-text > p {
+    max-width: 490px;
+    font-size: 14px;
+    color: #b9c5d2;
+    line-height: 1.9;
+}
+
+.hero-actions {
+    display: flex;
+    align-items: center;
+    gap: 28px;
+    margin-top: 36px;
+}
+
+.button-primary {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 20px;
+    background: var(--white);
+    color: var(--navy);
+    padding: 15px 21px;
+    font-size: 12px;
+    font-weight: 700;
+    transition: .3s;
+}
+
+.button-primary:hover {
+    background: #dce7f0;
+    transform: translateY(-3px);
+}
+
+.button-primary span,
+.button-secondary span,
+.text-link span {
+    font-size: 17px;
+}
+
+.button-secondary {
+    color: var(--white);
+    font-size: 12px;
+    border-bottom: 1px solid #8295aa;
+    padding-bottom: 5px;
+    transition: .3s;
+}
+
+.button-secondary:hover {
+    color: #91b3d2;
+}
+
+
+/* ==========================================
+   ELEMENTOS CIENTÍFICOS
+========================================== */
+
+.hero-visual {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+.physics-graphic {
+    width: min(100%, 410px);
+    aspect-ratio: 1;
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.graphic-circle {
+    position: absolute;
+    border: 1px solid rgba(151, 183, 212, .35);
+    border-radius: 50%;
+}
+
+.circle-one {
+    width: 72%;
+    height: 72%;
+}
+
+.circle-two {
+    width: 92%;
+    height: 35%;
+    transform: rotate(-35deg);
+}
+
+.circle-three {
+    width: 92%;
+    height: 35%;
+    transform: rotate(35deg);
+}
+
+.graphic-center {
+    width: 95px;
+    height: 95px;
+    border-radius: 50%;
+    background: rgba(130, 166, 198, .12);
+    border: 1px solid rgba(151, 183, 212, .6);
+    display: grid;
+    place-items: center;
+    backdrop-filter: blur(5px);
+}
+
+.graphic-center span {
+    font-family: var(--font-editorial);
+    font-size: 65px;
+    font-style: italic;
+    color: #b6d0e8;
+}
+
+.graphic-label {
+    position: absolute;
+    font-size: 8px;
+    letter-spacing: 2px;
+    color: #a9bfd4;
+}
+
+.label-top {
+    top: 8%;
+    right: 5%;
+}
+
+.label-bottom {
+    bottom: 8%;
+    left: 4%;
+}
+
+.graphic-dot {
+    width: 9px;
+    height: 9px;
+    border-radius: 50%;
+    background: #a8c8e5;
+    position: absolute;
+    box-shadow: 0 0 15px rgba(168, 200, 229, .5);
+}
+
+.dot-one {
+    top: 18%;
+    left: 25%;
+}
+
+.dot-two {
+    bottom: 24%;
+    right: 18%;
+}
+
+.dot-three {
+    top: 48%;
+    right: 4%;
+    width: 5px;
+    height: 5px;
+}
+
+.visual-caption {
+    font-size: 8px;
+    letter-spacing: 3px;
+    color: #829ab3;
+    margin-top: 10px;
+}
+
+.hero-footer {
+    position: absolute;
+    bottom: 0;
+    left: 5%;
+    right: 5%;
+    min-height: 45px;
+    border-top: 1px solid rgba(255,255,255,.13);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    font-size: 8px;
+    letter-spacing: 1.5px;
+    color: #8295aa;
+}
+
+
+/* ==========================================
+   SOBRE
+========================================== */
+
+.about {
+    background: var(--paper);
+}
+
+.about-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 100px;
+    align-items: center;
+}
+
+.section-index {
+    color: var(--blue);
+}
+
+.section-heading h2,
+.team h2 {
+    font-family: var(--font-editorial);
+    font-size: clamp(38px, 4vw, 52px);
+    font-weight: 400;
+    line-height: 1.2;
+    margin-top: 22px;
+}
+
+.section-heading h2 em,
+.team h2 em {
+    color: var(--blue);
+}
+
+.about-content p {
+    font-size: 15px;
+    color: #65707c;
+    line-height: 2;
+    margin-bottom: 28px;
+}
+
+.text-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 15px;
+    font-size: 12px;
+    font-weight: 700;
+    border-bottom: 1px solid #9daab7;
+    padding-bottom: 7px;
+}
+
+
+/* ==========================================
+   TÍTULOS DE SEÇÃO
+========================================== */
+
+.section-top {
+    display: flex;
+    align-items: end;
+    justify-content: space-between;
+    margin-bottom: 48px;
+    gap: 30px;
+}
+
+.section-top h2 {
+    font-family: var(--font-editorial);
+    font-size: 38px;
+    font-weight: 400;
+    margin-top: 17px;
+}
+
+.section-top > p {
+    max-width: 300px;
+    font-size: 13px;
+    color: var(--gray);
+}
+
+
+/* ==========================================
+   ÁREAS DE ATUAÇÃO
+========================================== */
+
+.areas {
+    background: #eef0ef;
+}
+
+.areas-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 18px;
+}
+
+.area-card {
+    min-height: 310px;
+    background: var(--white);
+    padding: 35px;
+    position: relative;
+    transition: .3s;
+    border: 1px solid transparent;
+}
+
+.area-card:hover {
+    border-color: #a8b9c9;
+    transform: translateY(-5px);
+}
+
+.area-number {
+    font-size: 10px;
+    color: #8b949e;
+    letter-spacing: 1px;
+}
+
+.area-icon {
+    font-family: var(--font-editorial);
+    font-size: 40px;
+    color: var(--blue);
+    margin: 30px 0 18px;
+}
+
+.area-card h3 {
+    font-family: var(--font-editorial);
+    font-size: 25px;
+    font-weight: 500;
+    margin-bottom: 12px;
+}
+
+.area-card p {
+    font-size: 12px;
+    color: var(--gray);
+    max-width: 260px;
+    line-height: 1.8;
+}
+
+.card-arrow {
+    position: absolute;
+    right: 30px;
+    bottom: 28px;
+    font-size: 19px;
+}
+
+
+/* ==========================================
+   DESTAQUES
+========================================== */
+
+.highlights {
+    background: var(--paper);
+}
+
+.highlights-placeholder {
+    min-height: 330px;
+    background: var(--navy);
+    color: var(--white);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 55px 65px;
+    overflow: hidden;
+    position: relative;
+}
+
+.placeholder-content {
+    position: relative;
+    z-index: 2;
+    max-width: 510px;
+}
+
+.placeholder-content > span {
+    font-size: 9px;
+    letter-spacing: 2px;
+    color: #94b4d1;
+}
+
+.placeholder-content h3 {
+    font-family: var(--font-editorial);
+    font-size: 37px;
+    font-weight: 400;
+    line-height: 1.25;
+    margin: 20px 0;
+}
+
+.placeholder-content p {
+    font-size: 13px;
+    color: #b8c6d5;
+    line-height: 1.8;
+}
+
+.placeholder-symbol {
+    font-family: var(--font-editorial);
+    font-size: 270px;
+    color: rgba(255,255,255,.07);
+    line-height: 1;
+}
+
+
+/* ==========================================
+   EQUIPE
+========================================== */
+
+.team {
+    background: #eef0ef;
+}
+
+.team-content {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 40px;
+}
+
+.team-content > div {
+    max-width: 650px;
+}
+
+.team p {
+    color: var(--gray);
+    font-size: 13px;
+    margin-top: 20px;
+}
+
+
+/* ==========================================
+   RODAPÉ
+========================================== */
+
+.footer {
+    background: var(--navy);
+    color: var(--white);
+    padding: 65px 0 25px;
+}
+
+.footer-brand > strong {
+    font-family: var(--font-editorial);
+    font-size: 38px;
+    letter-spacing: 3px;
+}
+
+.footer-brand > strong span {
+    color: #91b3d2;
+}
+
+.footer-brand p {
+    font-size: 11px;
+    color: #a9b6c5;
+    line-height: 2;
+    margin-top: 12px;
+}
+
+.footer-bottom {
+    border-top: 1px solid rgba(255,255,255,.15);
+    margin-top: 55px;
+    padding-top: 20px;
+    display: flex;
+    justify-content: space-between;
+    font-size: 10px;
+    color: #8295aa;
+}
+
+
+/* ==========================================
+   ACESSIBILIDADE E INTERAÇÃO
+========================================== */
+
+:focus-visible {
+    outline: 2px solid #6d9bc5;
+    outline-offset: 4px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    html {
+        scroll-behavior: auto;
+    }
+
+    *,
+    *::before,
+    *::after {
+        transition-duration: .01ms !important;
+    }
+}
+
+/* ==========================================
+   LAEF — NOVA PALETA DAS SEÇÕES
+========================================== */
+
+/* SOBRE */
+.about {
+    background: #DCE4EB;
+}
+
+.about-content p {
+    color: #536477;
+}
+
+
+/* ÁREAS DE ATUAÇÃO */
+.areas {
+    background: #101F35;
+}
+
+.areas .section-index {
+    color: #A9C4DD;
+}
+
+.areas .section-top h2 {
+    color: #FFFFFF;
+}
+
+.areas .section-top > p {
+    color: #B9C5D2;
+}
+
+.area-card {
+    background: #192D49;
+    border: 1px solid rgba(255,255,255,.12);
+    color: #FFFFFF;
+}
+
+.area-card:hover {
+    background: #223B5B;
+    border-color: #91B3D2;
+}
+
+.area-number {
+    color: #A9C4DD;
+}
+
+.area-icon {
+    color: #A9C4DD;
+}
+
+.area-card h3 {
+    color: #FFFFFF;
+}
+
+.area-card p {
+    color: #B9C5D2;
+}
+
+.card-arrow {
+    color: #A9C4DD;
+}
+
+
+/* DESTAQUES */
+.highlights {
+    background: #DCE4EB;
+}
+
+.highlights .section-index {
+    color: #537DA5;
+}
+
+
+/* EQUIPE */
+.team {
+    background: #192D49;
+}
+
+.team .section-index {
+    color: #A9C4DD;
+}
+
+.team h2 {
+    color: #FFFFFF;
+}
+
+.team h2 em {
+    color: #A9C4DD;
+}
+
+.team p {
+    color: #B9C5D2;
+}
+
+.team .button-primary {
+    background: #A9C4DD;
+    color: #101F35;
+}
+
+.team .button-primary:hover {
+    background: #FFFFFF;
+}
+
+
+/* ==========================================
+   LAEF — BOTÃO VOLTAR AO TOPO
+========================================== */
+
+.back-to-top {
+    position: fixed;
+    right: 30px;
+    bottom: 30px;
+
+    width: 48px;
+    height: 48px;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    background: var(--navy);
+    color: var(--white);
+
+    border: 1px solid rgba(255,255,255,.2);
+    border-radius: 2px;
+
+    font-size: 25px;
+    cursor: pointer;
+
+    opacity: 0;
+    visibility: hidden;
+    transform: translateY(15px);
+
+    transition: 
+        opacity .3s ease,
+        visibility .3s ease,
+        transform .3s ease,
+        background .3s ease;
+
+    z-index: 999;
+}
+
+.back-to-top.visible {
+    opacity: 1;
+    visibility: visible;
+    transform: translateY(0);
+}
+
+.back-to-top:hover {
+    background: #315477;
+    transform: translateY(-4px);
+}
+
+.back-to-top:focus-visible {
+    outline: 2px solid #91B3D2;
+    outline-offset: 4px;
+}
+
+@media (max-width: 600px) {
+
+    .back-to-top {
+        width: 42px;
+        height: 42px;
+        right: 18px;
+        bottom: 18px;
+    }
+
+}
+
+/* ACESSO ADMINISTRATIVO */
+
+.admin-access {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+
+    width: fit-content;
+
+    color: #8295AA;
+    font-size: 10px;
+    letter-spacing: .4px;
+    text-decoration: none;
+
+    opacity: .75;
+    transition: .3s ease;
+}
+
+.admin-access svg {
+    flex-shrink: 0;
+}
+
+.admin-access:hover {
+    color: #A9C4DD;
+    opacity: 1;
+}
+
+/* ==========================================
+   LAEF — IDENTIDADE DA PÁGINA INICIAL
+========================================== */
+
+/* HERO — IDENTIDADE PRINCIPAL */
+.page-home .hero {
+    background: var(--navy);
+}
+
+.page-home .hero h1 span {
+    color: var(--orange-light);
+}
+
+.page-home .eyebrow {
+    color: var(--orange-light);
+}
+
+.page-home .button-primary {
+    background: var(--orange);
+    color: var(--white);
+}
+
+.page-home .button-primary:hover {
+    background: var(--orange-dark);
+}
+
+.page-home .button-secondary {
+    border-color: var(--blue-light);
+}
+
+.page-home .button-secondary:hover {
+    color: var(--orange-light);
+}
+
+/* SOBRE — FUNDO CLARO */
+.page-home .about {
+    background: var(--paper);
+}
+
+.page-home .about .section-index {
+    color: var(--orange);
+}
+
+/* ÁREAS DE ATUAÇÃO — AZUL CLARO */
+.page-home .areas {
+    background: var(--blue-pale);
+}
+
+.page-home .areas .section-index {
+    color: var(--orange);
+}
+
+.page-home .areas .section-top h2 {
+    color: var(--navy);
+}
+
+.page-home .areas .section-top > p {
+    color: var(--text-muted);
+}
+
+.page-home .area-card {
+    background: var(--white);
+    color: var(--navy);
+    border: 1px solid var(--border);
+    border-top: 4px solid var(--blue);
+}
+
+.page-home .area-card:nth-child(2) {
+    border-top-color: var(--orange);
+}
+
+.page-home .area-card:nth-child(3) {
+    border-top-color: var(--green);
+}
+
+.page-home .area-card:hover {
+    background: var(--white);
+    border-color: var(--blue-light);
+    transform: translateY(-6px);
+}
+
+.page-home .area-number {
+    color: var(--gray);
+}
+
+.page-home .area-icon {
+    color: var(--blue);
+}
+
+.page-home .area-card:nth-child(2) .area-icon {
+    color: var(--orange);
+}
+
+.page-home .area-card:nth-child(3) .area-icon {
+    color: var(--green);
+}
+
+.page-home .area-card h3 {
+    color: var(--navy);
+}
+
+.page-home .area-card p {
+    color: var(--text-muted);
+}
+
+.page-home .card-arrow {
+    color: var(--orange);
+}
+
+/* DESTAQUES — FUNDO AREIA */
+.page-home .highlights {
+    background: var(--paper-warm);
+}
+
+.page-home .highlights .section-index {
+    color: var(--orange-dark);
+}
+
+/* EQUIPE — AZUL PROFUNDO */
+.page-home .team {
+    background: var(--navy-light);
+}
+
+.page-home .team .section-index {
+    color: var(--orange-light);
+}
+
+.page-home .team h2 em {
+    color: var(--orange-light);
+}
+
+.page-home .team .button-primary {
+    background: var(--orange);
+    color: var(--white);
+}
+
+.page-home .team .button-primary:hover {
+    background: var(--orange-dark);
+}
+
+/* RODAPÉ */
+.page-home .footer {
+    background: #10253C;
+}
+
+.page-home .footer-brand > strong span {
+    color: var(--orange-light);
+}
+
+
+/* ==========================================
+   LAEF — IDENTIDADE DA PÁGINA ENSINO
+========================================== */
+
+/* HERO — AZUL COM DESTAQUES LARANJAS */
+.page-ensino .action-hero {
+    background: #142D49;
+}
+
+.page-ensino .action-hero-content h1 span {
+    color: #E99575;
+}
+
+.page-ensino .action-hero .eyebrow {
+    color: #E99575;
+}
+
+.page-ensino .action-hero-number span {
+    color: rgba(249, 245, 245, 0.3);
+}
+
+.page-ensino .action-hero-number small {
+    color: #A9C8DC;
+}
+
+.page-ensino .action-hero-footer {
+    border-color: rgba(169, 200, 220, .25);
+    color: #A9C8DC;
+}
+
+/* INTRODUÇÃO — PAPEL CLARO */
+.page-ensino .action-intro {
+    background: #F5F3EF;
+}
+
+.page-ensino .action-intro-grid h2 em {
+    color: #CC582C;
+}
+
+.page-ensino .action-intro-text .action-lead {
+    color: #142D49;
+}
+
+/* EIXOS DE ATUAÇÃO — AZUL */
+.page-ensino .action-topics {
+    background: #203F5D;
+}
+
+.page-ensino .action-section-heading .section-index {
+    color: #E99575;
+}
+
+.page-ensino .action-topic {
+    background: #142D49;
+    border-color: rgba(169, 200, 220, .18);
+    border-top: 3px solid #356B91;
+}
+
+.page-ensino .action-topic:nth-child(2) {
+    border-top-color: #CC582C;
+}
+
+.page-ensino .action-topic:nth-child(3) {
+    border-top-color: #A9C8DC;
+}
+
+.page-ensino .action-topic:hover {
+    background: #294D6B;
+    border-color: #E99575;
+}
+
+.page-ensino .topic-symbol {
+    color: #E99575;
+}
+
+/* PUBLICAÇÕES DE ENSINO */
+.page-ensino .ensino-publicacoes {
+    background: #E7EDF1;
+}
+
+.page-ensino .ensino-publicacoes .section-index {
+    color: #CC582C;
+}
+
+.page-ensino .ensino-card {
+    background: #FFFFFF;
+    border-color: #D5DEE5;
+    border-top: 3px solid #356B91;
+}
+
+.page-ensino .ensino-card:nth-child(2n) {
+    border-top-color: #CC582C;
+}
+
+.page-ensino .ensino-card-category {
+    color: #CC582C;
+}
+
+.page-ensino .ensino-card-link {
+    background: #142D49;
+}
+
+.page-ensino .ensino-card-link:hover {
+    background: #CC582C;
+}
+
+.page-ensino .ensino-busca input:focus,
+.page-ensino .ensino-filtro select:focus {
+    border-color: #CC582C;
+    box-shadow: 0 0 0 3px rgba(204, 88, 44, .13);
+}
+
+/* ENCERRAMENTO */
+.page-ensino .action-closing {
+    background: #F1E8DF;
+}
+
+.page-ensino .action-closing .section-index {
+    color: #CC582C;
+}
+
+.page-ensino .action-closing .button-primary {
+    background: #CC582C;
+}
+
+.page-ensino .action-closing .button-primary:hover {
+    background: #A94322;
+}
+
+
+/* ==========================================
+   LAEF — IDENTIDADE DA PÁGINA EQUIPE
+========================================== */
+
+.page-equipe {
+    --team-green: #548477;
+    --team-green-dark: #365F55;
+    --team-green-light: #A8C8B8;
+    --team-green-pale: #E8F0EB;
+}
+
+/* HERO */
+.page-equipe .content-hero {
+    background: #183B3B;
+}
+
+.page-equipe .content-hero-grid {
+    background-image:
+        linear-gradient(rgba(168, 200, 184, .07) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(168, 200, 184, .07) 1px, transparent 1px);
+}
+
+.page-equipe .content-hero-content h1 span {
+    color: #A8C8B8;
+}
+
+.page-equipe .content-hero-content .eyebrow {
+    color: #E99575;
+}
+
+.page-equipe .content-hero-content p {
+    color: #D0DFD8;
+}
+
+.page-equipe .content-hero-footer {
+    border-color: rgba(168, 200, 184, .25);
+    color: #A8C8B8;
+}
+
+/* INTRODUÇÃO */
+.page-equipe .team-intro {
+    background: #E8F0EB;
+}
+
+.page-equipe .team-intro .section-index {
+    color: #548477;
+}
+
+.page-equipe .team-intro h2 em {
+    color: #548477;
+}
+
+.page-equipe .team-intro-grid > div:last-child p {
+    color: #52665E;
+}
+
+/* CATEGORIAS CLARAS */
+.page-equipe .team-category:not(.team-category-dark) {
+    background: #F5F3EF;
+}
+
+.page-equipe .team-category:not(.team-category-dark)
+.team-category-heading .section-index {
+    color: #548477;
+}
+
+.page-equipe .team-category:not(.team-category-dark)
+.team-category-heading h2 {
+    color: #183B3B;
+}
+
+.page-equipe .team-category:not(.team-category-dark)
+.team-category-number {
+    color: rgba(84, 132, 119, .18);
+}
+
+/* CATEGORIAS ESCURAS */
+.page-equipe .team-category-dark {
+    background: #183B3B;
+}
+
+.page-equipe .team-category-dark
+.team-category-heading .section-index {
+    color: #A8C8B8;
+}
+
+.page-equipe .team-category-dark
+.team-category-number {
+    color: rgba(168, 200, 184, .20);
+}
+
+/* CARTÕES */
+.page-equipe .team-card {
+    border-color: #D8E4DC;
+    border-bottom: 3px solid #548477;
+}
+
+.page-equipe .team-card:hover {
+    border-bottom-color: #CC582C;
+}
+
+.page-equipe .team-card-image {
+    background: #DCE9E0;
+}
+
+.page-equipe .team-card-info > span {
+    color: #548477;
+}
+
+.page-equipe .team-card-info h3 {
+    color: #183B3B;
+}
+
+.page-equipe .team-card-info p {
+    color: #64746B;
+}
+
+.page-equipe .team-card-link {
+    color: #548477;
+}
+
+.page-equipe .team-card-link:hover {
+    color: #CC582C;
+}
+
+/* CARTÕES NAS SEÇÕES ESCURAS */
+.page-equipe .team-category-dark .team-card {
+    background: #244B46;
+    border-color: rgba(168, 200, 184, .20);
+    border-bottom: 3px solid #548477;
+}
+
+.page-equipe .team-category-dark .team-card-info > span {
+    color: #A8C8B8;
+}
+
+.page-equipe .team-category-dark .team-card-info h3 {
+    color: #FFFFFF;
+}
+
+.page-equipe .team-category-dark .team-card-link {
+    color: #A8C8B8;
+}
+
+.page-equipe .team-category-dark .team-card-link:hover {
+    color: #E99575;
+}
+
+/* ESTADO VAZIO */
+.page-equipe .team-empty {
+    border-color: rgba(84, 132, 119, .35);
+    background: rgba(84, 132, 119, .04);
+}
+
+.page-equipe .team-empty > span {
+    color: #548477;
+}
+
+.page-equipe .team-category-dark .team-empty {
+    border-color: rgba(168, 200, 184, .35);
+    background: rgba(168, 200, 184, .04);
+}
+
+.page-equipe .team-category-dark .team-empty > span {
+    color: #A8C8B8;
+}
+
+/* ENCERRAMENTO */
+.page-equipe .team-closing {
+    background: #E8F0EB;
+}
+
+.page-equipe .team-closing .section-index {
+    color: #548477;
+}
+
+.page-equipe .team-closing h2 {
+    color: #183B3B;
+}
+
+.page-equipe .team-closing .button-primary {
+    background: #548477;
+    color: #FFFFFF;
+}
+
+.page-equipe .team-closing .button-primary:hover {
+    background: #365F55;
+}
+
+
+/* ==========================================
+   LAEF — IDENTIDADE VISUAL: PESQUISA
+========================================== */
+
+.page-pesquisa {
+    --research-blue: #245B78;
+    --research-blue-dark: #142D49;
+    --research-cyan: #83C5D1;
+    --research-cyan-light: #D8EDF0;
+    --research-paper: #EDF2F3;
+}
+
+/* HERO */
+
+.page-pesquisa .research-hero {
+    background: #142D49;
+}
+
+.page-pesquisa .action-hero-grid {
+    background-image:
+        linear-gradient(rgba(131, 197, 209, .08) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(131, 197, 209, .08) 1px, transparent 1px);
+}
+
+.page-pesquisa .action-hero-content .eyebrow {
+    color: #83C5D1;
+}
+
+.page-pesquisa .action-hero-content h1 span {
+    color: #CC582C;
+}
+
+.page-pesquisa .action-hero-content p {
+    color: #D0E0E8;
+}
+
+.page-pesquisa .action-hero-number {
+    color: #83C5D1;
+}
+
+.page-pesquisa .action-hero-footer {
+    border-color: rgba(131, 197, 209, .25);
+    color: #83C5D1;
+}
+
+/* APRESENTAÇÃO */
+
+.page-pesquisa .action-intro {
+    background: #EDF2F3;
+}
+
+.page-pesquisa .action-intro .section-index {
+    color: #245B78;
+}
+
+.page-pesquisa .action-intro h2 em {
+    color: #245B78;
+}
+
+.page-pesquisa .action-intro-text p {
+    color: #596B75;
+}
+
+.page-pesquisa .action-intro-text .action-lead {
+    color: #142D49;
+}
+
+/* EIXOS DE PESQUISA */
+
+.page-pesquisa .action-topics {
+    background: #142D49;
+}
+
+.page-pesquisa .action-topics .section-index {
+    color: #83C5D1;
+}
+
+.page-pesquisa .action-topics .action-section-heading h2 {
+    color: #FFFFFF;
+}
+
+.page-pesquisa .action-topic {
+    background: #203F5D;
+    border-color: rgba(131, 197, 209, .2);
+}
+
+.page-pesquisa .action-topic:hover {
+    background: #245B78;
+    border-color: #83C5D1;
+}
+
+.page-pesquisa .action-topic > span {
+    color: #83C5D1;
+}
+
+.page-pesquisa .action-topic .topic-symbol {
+    color: #83C5D1;
+}
+
+.page-pesquisa .action-topic h3 {
+    color: #FFFFFF;
+}
+
+.page-pesquisa .action-topic p {
+    color: #D0E0E8;
+}
+
+/* PROJETOS DE PESQUISA */
+
+.page-pesquisa .pesquisa-publicacoes {
+    background: #D8EDF0;
+}
+
+.page-pesquisa .pesquisa-publicacoes .section-index {
+    color: #245B78;
+}
+
+.page-pesquisa .pesquisa-publicacoes h2 {
+    color: #142D49;
+}
+
+.page-pesquisa .pesquisa-publicacoes .action-section-heading p {
+    color: #596B75;
+}
+
+.page-pesquisa .pesquisa-card {
+    background: #FFFFFF;
+    border-color: #BDD5DC;
+    border-bottom: 3px solid #245B78;
+}
+
+.page-pesquisa .pesquisa-card:hover {
+    border-bottom-color: #CC582C;
+}
+
+.page-pesquisa .pesquisa-card-area {
+    color: #245B78;
+}
+
+.page-pesquisa .pesquisa-card-content h3 {
+    color: #142D49;
+}
+
+.page-pesquisa .pesquisa-card-content p {
+    color: #596B75;
+}
+
+.page-pesquisa .pesquisa-card-link {
+    color: #245B78;
+}
+
+.page-pesquisa .pesquisa-card-link:hover {
+    color: #CC582C;
+}
+
+.page-pesquisa .pesquisa-estado {
+    color: #245B78;
+}
+
+/* PRODUÇÃO ACADÊMICA */
+
+.page-pesquisa .research-publications {
+    background: #203F5D;
+}
+
+.page-pesquisa .research-publications .section-index {
+    color: #83C5D1;
+}
+
+.page-pesquisa .research-publications h2 em {
+    color: #83C5D1;
+}
+
+.page-pesquisa .research-publications p {
+    color: #D0E0E8;
+}
+
+.page-pesquisa .research-publications .button-primary {
+    background: #CC582C;
+    color: #FFFFFF;
+}
+
+.page-pesquisa .research-publications .button-primary:hover {
+    background: #A94322;
+}
+
+/* ENCERRAMENTO */
+
+.page-pesquisa .action-closing {
+    background: #EDF2F3;
+}
+
+.page-pesquisa .action-closing .section-index {
+    color: #245B78;
+}
+
+.page-pesquisa .action-closing h2 {
+    color: #142D49;
+}
+
+.page-pesquisa .action-closing .button-primary {
+    background: #245B78;
+}
+
+.page-pesquisa .action-closing .button-primary:hover {
+    background: #142D49;
+}
