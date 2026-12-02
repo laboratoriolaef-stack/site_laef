@@ -1,70 +1,7 @@
 import { supabase } from "../adm/js/config.js";
 
-const estantesPadrao = [
-    { id: "est-01", codigo: "EST-01", nome: "Física Geral e Mecânica" },
-    { id: "est-02", codigo: "EST-02", nome: "Óptica, Ondas e Eletromagnetismo" },
-    { id: "est-03", codigo: "EST-03", nome: "Ensino de Física e Didática" }
-];
-
-const acervoPadrao = [
-    {
-        id: "lv-1",
-        titulo: "Curso de Física Básica: Óptica, Relatividade e Física Quântica (Vol. 4)",
-        autor: "H. Moysés Nussenzveig",
-        estanteId: "est-02",
-        capa: "assets/img/biblioteca/nussenzveig-v4.jpg",
-        cor: "#6e1d24",
-        cdd: "CDD 535",
-        chamada: "535 N975c v.4",
-        tombo: "LAEF-0014",
-        editora: "Blucher, 2014",
-        edicao: "2ª ed. · 438 p.",
-        isbn: "978-8521208037",
-        assuntos: "Óptica geométrica; Óptica física; Relatividade; Mecânica quântica",
-        disponivel: true,
-        devolucao: null,
-        resumo: "Obra de referência para estudos de óptica geométrica e física, fenômenos ondulatórios e introdução à física moderna."
-    },
-    {
-        id: "lv-2",
-        titulo: "Fundamentos de Física: Mecânica (Vol. 1)",
-        autor: "Halliday, Resnick e Walker",
-        estanteId: "est-01",
-        capa: "assets/img/biblioteca/halliday-v1.jpg",
-        cor: "#1d3b5c",
-        cdd: "CDD 531",
-        chamada: "531 H188f v.1",
-        tombo: "LAEF-0002",
-        editora: "LTC, 2016",
-        edicao: "10ª ed. · 372 p.",
-        isbn: "978-8521630357",
-        assuntos: "Cinemática; Leis de Newton; Trabalho e energia; Conservação",
-        disponivel: false,
-        devolucao: "15/12/2026",
-        resumo: "Texto introdutório clássico de mecânica com problemas conceituais e aplicações experimentais."
-    },
-    {
-        id: "lv-3",
-        titulo: "Didática",
-        autor: "José Carlos Libâneo",
-        estanteId: "est-03",
-        capa: "assets/img/biblioteca/libaneo-didatica.jpg",
-        cor: "#1e4d3b",
-        cdd: "CDD 371.3",
-        chamada: "371.3 L694d",
-        tombo: "LAEF-0029",
-        editora: "Cortez, 2013",
-        edicao: "2ª ed. · 288 p.",
-        isbn: "978-8524920813",
-        assuntos: "Planejamento de ensino; Avaliação; Prática pedagógica; Formação docente",
-        disponivel: true,
-        devolucao: null,
-        resumo: "Referência essencial para organização didática, planejamento de regências e prática docente."
-    }
-];
-
-let estantes = [...estantesPadrao];
-let acervo = [...acervoPadrao];
+let estantes = [];
+let acervo = [];
 let modoVisualizacao = "lombadas";
 
 const listaEl = document.getElementById("estantes-lista");
@@ -124,15 +61,15 @@ async function carregarDadosSupabase() {
             supabase.from("livros_biblioteca").select("*").order("created_at", { ascending: true })
         ]);
 
-        if (!estErr && Array.isArray(estRows) && estRows.length > 0) {
+        if (!estErr && Array.isArray(estRows)) {
             estantes = estRows;
         }
 
-        if (!livErr && Array.isArray(livRows) && livRows.length > 0) {
+        if (!livErr && Array.isArray(livRows)) {
             acervo = livRows.map(normalizarLivro);
         }
     } catch (erro) {
-        console.warn("Usando acervo padrão local:", erro);
+        console.warn("Erro ao carregar acervo da biblioteca:", erro);
     }
 }
 
@@ -265,8 +202,8 @@ function renderizar() {
         listaEl.innerHTML = `
             <div class="materials-empty">
                 <span>∅</span>
-                <h3>Nenhum exemplar encontrado</h3>
-                <p>Tente ajustar os termos da busca ou os filtros de estante e status.</p>
+                <h3>Aproveite que está vazio e doe um livro pro LAEF</h3>
+                <p>O acervo ainda não possui exemplares cadastrados ou nenhum livro corresponde aos filtros atuais.</p>
             </div>
         `;
         if (contadorEl) contadorEl.textContent = "0 exemplares exibidos";
@@ -294,7 +231,7 @@ function renderizar() {
 
                 <div class="prateleira-container">
                     <div class="prateleira-fileira ${classeModo}">
-                        ${itensHtml || `<p style="opacity:.65;font-size:.88rem;margin:auto 0;">Nenhum exemplar nesta estante para o filtro selecionado.</p>`}
+                        ${itensHtml || `<p style="opacity:.65;font-size:.88rem;margin:auto 0;">Aproveite que está vazio e doe um livro pro LAEF</p>`}
                     </div>
                     <div class="prateleira-regua"></div>
                 </div>
@@ -305,8 +242,8 @@ function renderizar() {
     listaEl.innerHTML = htmlEstantes || `
         <div class="materials-empty">
             <span>∅</span>
-            <h3>Estante sem exemplares para este filtro</h3>
-            <p>Selecione outro status ou volte para "Todas as estantes".</p>
+            <h3>Aproveite que está vazio e doe um livro pro LAEF</h3>
+            <p>Não há exemplares nesta estante para o filtro selecionado.</p>
         </div>
     `;
 
