@@ -1,0 +1,592 @@
+/* ==========================================
+   LAEF — BIBLIOTECA ADMINISTRATIVA
+========================================== */
+
+:root {
+    --bib-navy: #101F35;
+    --bib-blue-dark: #192D49;
+    --bib-blue: #537DA5;
+    --bib-light: #DCE4EB;
+    --bib-white: #FFFFFF;
+    --bib-border: #DCE2E8;
+    --bib-muted: #64748B;
+    --bib-radius: 6px;
+}
+
+/* ==========================================
+   SEÇÕES ADMINISTRATIVAS
+========================================== */
+
+.admin-section {
+    background: var(--bib-white);
+    border: 1px solid var(--bib-border);
+    border-radius: var(--bib-radius);
+    padding: 28px;
+    margin-bottom: 24px;
+    min-width: 0;
+}
+
+.admin-section-header {
+    margin-bottom: 24px;
+    padding-bottom: 18px;
+    border-bottom: 1px solid var(--bib-border);
+}
+
+.admin-section-header h2 {
+    font-family: "DM Sans", sans-serif;
+    font-size: 23px;
+    font-weight: 700;
+    color: var(--bib-navy);
+    margin: 8px 0;
+}
+
+.admin-section-header p {
+    color: var(--bib-muted);
+    font-size: 13px;
+    line-height: 1.6;
+    margin: 0;
+}
+
+.admin-section-header .section-index {
+    color: var(--bib-blue);
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 1.5px;
+}
+
+/* ==========================================
+   ESTATÍSTICAS
+========================================== */
+
+.admin-stat-card {
+    background: var(--bib-white);
+    border: 1px solid var(--bib-border);
+    border-top: 3px solid var(--bib-blue);
+    border-radius: var(--bib-radius);
+    padding: 22px;
+}
+
+.admin-stat-card span {
+    color: var(--bib-muted);
+    font-size: 13px;
+}
+
+.admin-stat-card strong {
+    display: block;
+    color: var(--bib-navy);
+    font-size: 32px;
+    font-weight: 700;
+    margin: 8px 0;
+}
+
+.admin-stat-card small {
+    color: var(--bib-muted);
+    font-size: 12px;
+}
+
+/* ==========================================
+   FORMULÁRIOS
+========================================== */
+
+#form-estante,
+#form-livro {
+    width: 100%;
+    margin: 0;
+    padding: 0;
+}
+
+#form-estante .form-grid,
+#form-livro .form-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 18px 20px;
+    align-items: start;
+}
+
+#form-estante .form-group,
+#form-livro .form-group,
+.material-filters .form-group {
+    display: flex;
+    flex-direction: column;
+    gap: 7px;
+
+    width: 100%;
+    min-width: 0;
+    min-height: 0;
+
+    margin: 0;
+    padding: 0;
+
+    border: none;
+    background: transparent;
+    box-shadow: none;
+}
+
+#form-livro .full-width {
+    grid-column: 1 / -1;
+}
+
+.admin-section .form-group label {
+    font-family: "DM Sans", sans-serif;
+    font-size: 13px;
+    font-weight: 600;
+    color: var(--bib-navy);
+    margin: 0;
+    padding: 0;
+}
+
+/* ==========================================
+   CAMPOS DE PREENCHIMENTO
+========================================== */
+
+.admin-section input:not([type="checkbox"]):not([type="hidden"]):not([type="color"]),
+.admin-section select,
+.admin-section textarea {
+    box-sizing: border-box;
+    width: 100%;
+    min-width: 0;
+
+    background: #FFFFFF;
+    color: var(--bib-navy);
+
+    border: 1px solid var(--bib-border);
+    border-radius: 5px;
+
+    font-family: "DM Sans", sans-serif;
+    font-size: 13px;
+
+    padding: 10px 12px;
+    margin: 0;
+
+    outline: none;
+
+    transition:
+        border-color 0.2s ease,
+        box-shadow 0.2s ease;
+}
+
+.admin-section input:not([type="checkbox"]):not([type="hidden"]):not([type="color"]):not([type="file"]),
+.admin-section select {
+    height: 42px;
+}
+
+.admin-section input::placeholder,
+.admin-section textarea::placeholder {
+    color: #94A3B8;
+}
+
+.admin-section input:focus,
+.admin-section select:focus,
+.admin-section textarea:focus {
+    border-color: var(--bib-blue);
+    box-shadow: 0 0 0 3px rgba(83, 125, 165, 0.12);
+}
+
+.admin-section textarea {
+    min-height: 100px;
+    line-height: 1.6;
+    resize: vertical;
+}
+
+/* ==========================================
+   SELETOR DE COR
+========================================== */
+
+#livro-cor {
+    width: 100%;
+    max-width: 120px;
+    height: 42px;
+
+    padding: 5px;
+
+    background: #FFFFFF;
+    border: 1px solid var(--bib-border);
+    border-radius: 5px;
+
+    cursor: pointer;
+}
+
+/* ==========================================
+   UPLOAD DA CAPA
+========================================== */
+
+#livro-capa {
+    min-height: 65px;
+    padding: 12px;
+
+    background: #F8FAFC;
+    border: 1px dashed #A9C4DD;
+    border-radius: 6px;
+
+    cursor: pointer;
+}
+
+#livro-capa::file-selector-button {
+    background: var(--bib-blue-dark);
+    color: #FFFFFF;
+
+    border: none;
+    border-radius: 4px;
+
+    padding: 9px 14px;
+    margin-right: 12px;
+
+    font-family: inherit;
+    font-size: 12px;
+
+    cursor: pointer;
+}
+
+#capa-atual-info {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 12px;
+
+    padding: 12px;
+    margin-top: 8px;
+
+    background: #F1F5F9;
+    border: 1px solid var(--bib-border);
+    border-radius: 5px;
+}
+
+#capa-atual-nome {
+    font-size: 12px;
+    color: var(--bib-muted);
+    overflow-wrap: anywhere;
+}
+
+/* ==========================================
+   DISPONIBILIDADE E EMPRÉSTIMO
+========================================== */
+
+#livro-disponivel {
+    width: 17px;
+    height: 17px;
+
+    accent-color: var(--bib-blue);
+    cursor: pointer;
+    vertical-align: middle;
+}
+
+#campos-emprestimo {
+    grid-column: 1 / -1;
+
+    background: #F1F5F9;
+    border: 1px solid var(--bib-border);
+    border-left: 3px solid var(--bib-blue);
+    border-radius: 5px;
+
+    padding: 18px;
+    margin-top: 12px;
+}
+
+#campos-emprestimo .form-grid {
+    gap: 15px;
+}
+
+/* Preserva os elementos ocultados pelo JS */
+
+.admin-section [hidden] {
+    display: none !important;
+}
+
+/* ==========================================
+   BOTÕES
+========================================== */
+
+.admin-section .form-actions {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 10px;
+
+    margin-top: 22px;
+    padding-top: 18px;
+
+    border-top: 1px solid var(--bib-border);
+}
+
+.admin-section .button-primary,
+.admin-section .button-secondary {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+
+    min-height: 42px;
+    padding: 11px 20px;
+
+    font-family: "DM Sans", sans-serif;
+    font-size: 13px;
+    font-weight: 600;
+
+    border-radius: 5px;
+
+    cursor: pointer;
+    transition: background 0.2s ease;
+}
+
+.admin-section .button-primary {
+    background: var(--bib-navy);
+    color: #FFFFFF;
+    border: 1px solid var(--bib-navy);
+}
+
+.admin-section .button-primary:hover {
+    background: var(--bib-blue-dark);
+}
+
+.admin-section .button-secondary {
+    background: #FFFFFF;
+    color: var(--bib-navy);
+    border: 1px solid var(--bib-border);
+}
+
+.admin-section .button-secondary:hover {
+    background: #F1F5F9;
+}
+
+.admin-section button:disabled {
+    opacity: 0.55;
+    cursor: not-allowed;
+}
+
+/* ==========================================
+   FILTROS DO ACERVO
+========================================== */
+
+.material-filters {
+    display: grid;
+    grid-template-columns: 2fr 1fr 1fr;
+    gap: 15px;
+
+    background: #F1F5F9;
+    border: 1px solid var(--bib-border);
+    border-radius: 6px;
+
+    padding: 18px;
+    margin: 0 0 22px;
+}
+
+/* ==========================================
+   TABELA ADMINISTRATIVA
+========================================== */
+
+.admin-section:has(#tabela-acervo-admin) {
+    overflow-x: auto;
+}
+
+.admin-section table {
+    width: 100%;
+    min-width: 720px;
+    border-collapse: collapse;
+
+    font-family: "DM Sans", sans-serif;
+    font-size: 13px;
+}
+
+.admin-section table thead {
+    background: var(--bib-navy);
+    color: #FFFFFF;
+}
+
+.admin-section table th {
+    padding: 14px 12px;
+
+    text-align: left;
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 0.5px;
+}
+
+#tabela-acervo-admin td {
+    padding: 15px 12px;
+
+    border-bottom: 1px solid var(--bib-border);
+    vertical-align: middle;
+
+    color: var(--bib-navy);
+}
+
+#tabela-acervo-admin tr:hover {
+    background: #F8FAFC;
+}
+
+#tabela-acervo-admin strong {
+    font-size: 13px;
+    font-weight: 600;
+}
+
+#tabela-acervo-admin small {
+    color: var(--bib-muted);
+    font-size: 11px;
+}
+
+#tabela-acervo-admin select {
+    min-width: 140px;
+    height: 35px;
+    font-size: 12px;
+}
+
+#tabela-acervo-admin code {
+    background: #E7EDF3;
+    color: var(--bib-navy);
+
+    padding: 4px 7px;
+    border-radius: 3px;
+}
+
+#tabela-acervo-admin td[colspan] {
+    text-align: center;
+    color: var(--bib-muted);
+    padding: 30px 15px;
+}
+
+/* ==========================================
+   BOTÕES DA TABELA
+========================================== */
+
+#tabela-acervo-admin button,
+#remover-capa {
+    font-family: inherit;
+    font-size: 11px;
+    font-weight: 600;
+
+    padding: 8px 12px;
+    margin: 3px 2px;
+
+    border: 1px solid transparent;
+    border-radius: 4px;
+
+    cursor: pointer;
+}
+
+[data-editar-id] {
+    background: #E7EDF3;
+    color: var(--bib-navy);
+}
+
+[data-editar-id]:hover {
+    background: #DCE4EB;
+}
+
+[data-excluir-id],
+#remover-capa {
+    background: #FEE2E2;
+    color: #991B1B;
+}
+
+[data-excluir-id]:hover,
+#remover-capa:hover {
+    background: #FECACA;
+}
+
+[data-toggle-status] {
+    background: #E7EDF3;
+    color: var(--bib-navy);
+}
+
+[data-toggle-status]:hover {
+    background: #DCE4EB;
+}
+
+/* ==========================================
+   MENSAGENS DO SISTEMA
+========================================== */
+
+.admin-section .form-message {
+    font-size: 13px;
+    line-height: 1.5;
+    margin: 12px 0 0;
+    color: var(--bib-muted);
+}
+
+.admin-section .form-message:empty {
+    display: none;
+}
+
+.admin-section .form-message.sucesso {
+    background: #DCFCE7;
+    color: #166534;
+
+    padding: 12px;
+    border-radius: 5px;
+}
+
+.admin-section .form-message.erro {
+    background: #FEE2E2;
+    color: #991B1B;
+
+    padding: 12px;
+    border-radius: 5px;
+}
+
+/* ==========================================
+   RESPONSIVIDADE — TABLETS
+========================================== */
+
+@media (max-width: 1000px) {
+
+    .admin-section {
+        padding: 22px;
+    }
+
+    .material-filters {
+        grid-template-columns: 1fr 1fr;
+    }
+
+    .material-filters .form-group:first-child {
+        grid-column: 1 / -1;
+    }
+
+}
+
+/* ==========================================
+   RESPONSIVIDADE — CELULARES
+========================================== */
+
+@media (max-width: 700px) {
+
+    .admin-section {
+        padding: 18px;
+        margin-bottom: 18px;
+    }
+
+    .admin-section-header h2 {
+        font-size: 20px;
+    }
+
+    #form-estante .form-grid,
+    #form-livro .form-grid,
+    .material-filters {
+        grid-template-columns: minmax(0, 1fr);
+        gap: 15px;
+    }
+
+    .admin-section input:not([type="checkbox"]),
+    .admin-section select,
+    .admin-section textarea {
+        font-size: 16px;
+    }
+
+    .admin-section .form-actions {
+        flex-direction: column;
+        align-items: stretch;
+    }
+
+    .admin-section .button-primary,
+    .admin-section .button-secondary {
+        width: 100%;
+    }
+
+    .admin-stat-card {
+        padding: 16px;
+    }
+
+    #campos-emprestimo {
+        padding: 12px;
+    }
+
+}

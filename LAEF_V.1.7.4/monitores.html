@@ -1,0 +1,405 @@
+
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <meta name="description"
+          content="Confira os horários e a disponibilidade dos monitores do Laboratório de Ensino de Física Marta Pernambuco — LAEF.">
+
+    <title>Horários dos Monitores | LAEF</title>
+
+    <!-- FONTES -->
+    <link rel="preconnect"
+          href="https://fonts.googleapis.com">
+
+    <link rel="preconnect"
+          href="https://fonts.gstatic.com"
+          crossorigin>
+
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,400;0,500;1,400&display=swap"
+          rel="stylesheet">
+
+    <!-- ESTILOS -->
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/monitores.css">
+    <link rel="stylesheet" href="css/responsive.css">
+
+    <!-- JAVASCRIPT -->
+    <script src="js/main.js" defer></script>
+    <script type="module" src="js/monitores.js"></script>
+
+</head>
+
+<body class="page-monitores">
+
+    <!-- =====================================
+         CABEÇALHO
+    ====================================== -->
+
+    <header class="header">
+
+        <div class="container header-content">
+
+            <!-- IDENTIDADE VISUAL -->
+            <a href="index.html" class="brand">
+
+                <div class="brand-logo">
+
+                    <img src="assets/img/logo.png"
+                         alt="Logo LAEF">
+
+                </div>
+
+                <div class="brand-text">
+
+                    <strong>LAEF</strong>
+
+                    <span>
+                        Laboratório de Ensino de Física
+                        <br>
+                        Marta Pernambuco
+                    </span>
+
+                </div>
+
+            </a>
+
+            <!-- MENU MOBILE -->
+            <button
+                type="button"
+                class="menu-toggle"
+                aria-label="Abrir menu"
+                aria-expanded="false"
+                aria-controls="navigation">
+
+                <span></span>
+                <span></span>
+
+            </button>
+
+            <!-- NAVEGAÇÃO -->
+            <nav
+                class="navigation"
+                id="navigation"
+                aria-label="Navegação principal">
+
+                <a href="index.html">Início</a>
+
+                <a href="sobre.html">Sobre</a>
+
+                <a href="monitores.html"
+                   class="active"
+                   aria-current="page">
+
+                    Horário dos Monitores
+
+                </a>
+
+                <a href="ensino.html">Ensino</a>
+
+                <a href="pesquisa.html">Pesquisa</a>
+
+                <a href="extensao.html">Extensão</a>
+
+                <a href="publicacoes.html">Publicações</a>
+
+                <a href="materiais.html">
+                    Materiais e Experimentos
+                </a>
+
+                <a href="equipe.html">Equipe</a>
+
+                <a href="agenda.html">Agenda</a>
+                <a href="biblioteca.html">Biblioteca</a>
+
+            </nav>
+
+        </div>
+
+    </header>
+
+
+    <!-- =====================================
+         CONTEÚDO PRINCIPAL
+    ====================================== -->
+
+    <main>
+
+        <!-- =================================
+             BANNER PRINCIPAL
+        ================================== -->
+
+        <section class="monitores-hero">
+
+            <div class="container">
+
+                <span class="section-index">
+
+                    LAEF · PRESENÇA DE MONITORES
+
+                </span>
+
+                <h1>
+                    Horários dos monitores
+                </h1>
+
+                <p>
+                    Confira a disponibilidade dos monitores
+                    durante a semana.
+                </p>
+
+            </div>
+
+        </section>
+
+
+        <!-- =================================
+             HORÁRIOS DOS MONITORES
+        ================================== -->
+
+        <section
+            class="monitores-content"
+            aria-labelledby="monitores-titulo">
+
+            <div class="container">
+
+                <!-- TÍTULO DA SEÇÃO -->
+                <div class="monitores-heading">
+
+                    <div>
+
+                        <span class="section-index">
+                            01 / GRADE SEMANAL
+                        </span>
+
+                        <h2 id="monitores-titulo">
+                            Quando nos encontrar?
+                        </h2>
+
+                    </div>
+
+                </div>
+
+
+                <!-- =========================
+                     FILTRO POR DIA DA SEMANA
+                ========================== -->
+
+                <div class="monitores-filtros">
+
+                    <label for="filtro-dia">
+                        Dia da semana
+                    </label>
+
+                    <select
+                        id="filtro-dia"
+                        name="dia"
+                        aria-controls="monitores-lista">
+
+                        <option value="todos">
+                            Todos os dias
+                        </option>
+
+                        <option value="segunda">
+                            Segunda-feira
+                        </option>
+
+                        <option value="terca">
+                            Terça-feira
+                        </option>
+
+                        <option value="quarta">
+                            Quarta-feira
+                        </option>
+
+                        <option value="quinta">
+                            Quinta-feira
+                        </option>
+
+                        <option value="sexta">
+                            Sexta-feira
+                        </option>
+
+                        <option value="sabado">
+                            Sábado
+                        </option>
+
+                    </select>
+
+                </div>
+
+
+                <!-- =========================
+                     TABELA DE HORÁRIOS
+                ========================== -->
+
+                <div
+                    class="monitores-tabela-container"
+                    role="region"
+                    aria-label="Grade semanal dos monitores"
+                    tabindex="0">
+
+                    <table
+                        class="monitores-tabela"
+                        aria-label="Horários dos monitores do LAEF">
+
+                        <thead>
+
+                            <tr>
+
+                                <th scope="col">
+                                    Monitor
+                                </th>
+
+                                <th scope="col" data-dia="segunda">
+                                    Segunda
+                                </th>
+
+                                <th scope="col" data-dia="terca">
+                                    Terça
+                                </th>
+
+                                <th scope="col" data-dia="quarta">
+                                    Quarta
+                                </th>
+
+                                <th scope="col" data-dia="quinta">
+                                    Quinta
+                                </th>
+
+                                <th scope="col" data-dia="sexta">
+                                    Sexta
+                                </th>
+
+                                <th scope="col" data-dia="sabado">
+                                    Sábado
+                                </th>
+
+                            </tr>
+
+                        </thead>
+
+                        <tbody id="monitores-lista">
+
+                            <tr>
+
+                                <td colspan="7"
+                                    class="monitores-estado">
+
+                                    Carregando horários dos monitores...
+
+                                </td>
+
+                            </tr>
+
+                        </tbody>
+
+                    </table>
+
+                </div>
+
+
+                <!-- =========================
+                     LEGENDA
+                ========================== -->
+
+                <div class="monitores-legenda">
+
+                    <span>
+                        Os horários serão atualizados
+                        pela equipe do LAEF.
+                    </span>
+
+                </div>
+
+            </div>
+
+        </section>
+
+    </main>
+
+
+    <!-- =====================================
+         RODAPÉ
+    ====================================== -->
+
+    <footer class="footer">
+
+        <div class="container footer-content">
+
+            <div class="footer-brand">
+
+                <strong>LAEF</strong>
+
+                <p>
+
+                    Laboratório de Ensino de Física
+                    Marta Pernambuco
+
+                    <br>
+
+                    UFPE · Centro Acadêmico do Agreste
+
+                </p>
+
+            </div>
+
+
+            <!-- ACESSO ADMINISTRATIVO -->
+            <a href="adm/login.html"
+               class="admin-access">
+
+                <svg
+                    xmlns="http://www.w3.org/2000/svg"
+                    width="13"
+                    height="13"
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="1.6"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                    aria-hidden="true">
+
+                    <rect
+                        x="4"
+                        y="10"
+                        width="16"
+                        height="11"
+                        rx="2"/>
+
+                    <path d="M8 10V7a4 4 0 0 1 8 0v3"/>
+
+                </svg>
+
+                <span>Acesso administrativo</span>
+
+            </a>
+
+
+            <!-- DIREITOS AUTORAIS -->
+            <div class="footer-bottom">
+
+                <span>
+                    © 2026 LAEF. Todos os direitos reservados.
+                </span>
+
+                <span>
+                    Caruaru · Pernambuco · Brasil
+                </span>
+
+            </div>
+
+        </div>
+
+    </footer>
+
+</body>
+
+</html>

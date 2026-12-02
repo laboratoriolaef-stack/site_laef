@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <meta name="description" content="Área de acesso administrativo do LAEF.">
+    <meta name="robots" content="noindex, nofollow">
+
+    <title>Acesso Administrativo | LAEF</title>
+
+    <!-- ESTILOS -->
+
+    <link rel="stylesheet" href="css/admin.css">
+
+</head>
+
+<body class="login-page">
+
+    <main class="login-container">
+
+        <!-- IDENTIDADE INSTITUCIONAL -->
+
+        <section class="login-brand">
+
+            <a
+                href="../index.html"
+                class="login-logo"
+                aria-label="LAEF — Página inicial"
+            >
+                LAEF
+            </a>
+
+            <!-- LOGOTIPO DO LABORATÓRIO -->
+
+            <div class="brand-logo">
+
+                <img
+                    src="../assets/img/logo-laef.png"
+                    alt="Logotipo do LAEF"
+                >
+
+            </div>
+
+            <!-- IDENTIFICAÇÃO INSTITUCIONAL -->
+
+            <small>
+                UFPE · CENTRO ACADÊMICO DO AGRESTE
+            </small>
+
+        </section>
+
+        <!-- ÁREA DE AUTENTICAÇÃO -->
+
+        <section
+            class="login-form-area"
+            aria-labelledby="login-title"
+        >
+
+            <div class="login-form-content">
+
+                <span class="login-index">
+                    ÁREA RESTRITA / 01
+                </span>
+
+                <h1 id="login-title">
+                    Acesso administrativo
+                </h1>
+
+                <p class="login-description">
+                    Entre com suas credenciais para
+                    gerenciar os conteúdos do LAEF.
+                </p>
+
+                <!-- FORMULÁRIO DE LOGIN -->
+
+                <form id="login-form" method="post">
+
+                    <!-- E-MAIL -->
+
+                    <label for="email">
+                        E-mail
+                    </label>
+
+                    <input
+                        type="email"
+                        id="email"
+                        placeholder="seu@email.com"
+                        autocomplete="username"
+                        autocapitalize="none"
+                        spellcheck="false"
+                        required
+                    >
+
+                    <!-- SENHA -->
+
+                    <label for="password">
+                        Senha
+                    </label>
+
+                    <input
+                        type="password"
+                        id="password"
+                        placeholder="Digite sua senha"
+                        autocomplete="current-password"
+                        required
+                    >
+
+                    <!-- BOTÃO DE ACESSO -->
+
+                    <button
+                        type="submit"
+                        id="login-button"
+                    >
+                        Entrar no painel
+                        <span aria-hidden="true">↗</span>
+                    </button>
+
+                    <!-- MENSAGEM DE AUTENTICAÇÃO -->
+
+                    <p
+                        id="login-message"
+                        role="alert"
+                        aria-atomic="true"
+                    ></p>
+
+                </form>
+
+                <!-- RETORNO AO SITE -->
+
+                <a href="../index.html" class="back-site">
+                    ← Retornar ao site
+                </a>
+
+            </div>
+
+        </section>
+
+    </main>
+
+    <!-- JAVASCRIPT -->
+
+    <script type="module" src="js/login.js"></script>
+
+</body>
+
+</html>
