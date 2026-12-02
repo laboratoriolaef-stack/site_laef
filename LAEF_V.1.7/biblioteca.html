@@ -1,0 +1,376 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <meta name="description"
+        content="Consulte as estantes, lombadas, capas e fichas catalográficas da Biblioteca do LAEF.">
+
+    <title>Biblioteca | LAEF</title>
+
+    <!-- FONTES -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,400;0,500;0,600;1,400&display=swap"
+        rel="stylesheet">
+
+    <!-- CSS -->
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/responsive.css">
+    <link rel="stylesheet" href="css/conteudo.css">
+    <link rel="stylesheet" href="css/biblioteca.css">
+
+    <!-- JAVASCRIPT -->
+    <script src="js/main.js" defer></script>
+    <script type="module" src="js/biblioteca.js"></script>
+</head>
+
+<body class="page-biblioteca">
+
+    <!-- CABEÇALHO -->
+
+    <header class="header">
+
+        <div class="container header-content">
+
+            <a href="index.html" class="brand">
+
+                <div class="brand-logo">
+                    <img src="assets/img/logo.png" alt="Logo LAEF">
+                </div>
+
+                <div class="brand-text">
+                    <strong>LAEF</strong>
+                    <span>Laboratório de Ensino de Física <br> Marta Pernambuco</span>
+                </div>
+
+            </a>
+
+            <button class="menu-toggle"
+                aria-label="Abrir menu"
+                aria-expanded="false">
+
+                <span></span>
+                <span></span>
+
+            </button>
+
+            <nav class="navigation">
+                <a href="index.html">Início</a>
+                <a href="sobre.html">Sobre</a>
+                <a href="monitores.html">Horário dos Monitores</a>
+                <a href="ensino.html">Ensino</a>
+                <a href="pesquisa.html">Pesquisa</a>
+                <a href="extensao.html">Extensão</a>
+                <a href="publicacoes.html">Publicações</a>
+                <a href="materiais.html">Materiais e Experimentos</a>
+                <a href="biblioteca.html" class="active">Biblioteca</a>
+                <a href="equipe.html">Equipe</a>
+                <a href="agenda.html">Agenda</a>
+            </nav>
+
+        </div>
+
+    </header>
+
+
+    <main>
+
+        <!-- APRESENTAÇÃO -->
+
+        <section class="content-hero">
+
+            <div class="content-hero-grid"></div>
+
+            <div class="container content-hero-content">
+
+                <span class="eyebrow">
+                    LAEF · ACERVO E CATALOGAÇÃO
+                </span>
+
+                <h1>
+                    Biblioteca do Laboratório
+                </h1>
+
+                <p>
+                    Explore as prateleiras do acervo físico, visualize as lombadas
+                    ou capas com suas etiquetas de catalogação e abra a ficha de cada obra.
+                </p>
+
+            </div>
+
+            <div class="content-hero-footer">
+                <span>ESTANTES · LOMBADAS E CAPAS · FICHA CATALOGRÁFICA</span>
+                <span>UFPE · CAA</span>
+            </div>
+
+        </section>
+
+
+        <!-- INTRODUÇÃO -->
+
+        <section class="materials-intro section-padding">
+
+            <div class="container materials-intro-grid">
+
+                <div>
+                    <span class="section-index">01 / ACERVO FÍSICO</span>
+
+                    <h2>
+                        Livros e referências
+                        <em>organizados por estante.</em>
+                    </h2>
+                </div>
+
+                <div>
+                    <p>
+                        O acervo do LAEF reúne livros-texto de Física, obras de apoio
+                        experimental e materiais de formação docente para consulta
+                        e empréstimo durante as atividades do laboratório.
+                    </p>
+
+                    <p>
+                        Alterne entre a visualização por lombadas ou capas, filtre por
+                        estante e clique em qualquer exemplar para conferir sua catalogação.
+                    </p>
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- ESTANTES -->
+
+        <section class="biblioteca-section section-padding">
+
+            <div class="container">
+
+                <div class="materials-heading">
+
+                    <div>
+                        <span class="section-index">
+                            02 / PRATELEIRAS DO ACERVO
+                        </span>
+
+                        <h2>
+                            Estantes disponíveis
+                        </h2>
+                    </div>
+
+                    <span class="materials-label">
+                        BIBLIOTECA LAEF
+                    </span>
+
+                </div>
+
+                <!-- FILTROS E MODO DE VISUALIZAÇÃO (LOMBADAS / CAPAS) -->
+
+                <div class="biblioteca-controles">
+
+                    <div class="materials-search">
+                        <span>⌕</span>
+                        <input
+                            type="search"
+                            id="busca-livro"
+                            placeholder="Pesquisar título, autor, CDD, tombo ou ISBN..."
+                            aria-label="Pesquisar no acervo">
+                    </div>
+
+                    <select id="filtro-estante" class="biblioteca-select" aria-label="Filtrar por estante">
+                        <option value="todas">Todas as estantes</option>
+                    </select>
+
+                    <select id="filtro-status" class="biblioteca-select" aria-label="Filtrar por disponibilidade">
+                        <option value="todos">Todos os exemplares</option>
+                        <option value="disponivel">Disponíveis</option>
+                        <option value="emprestado">Emprestados</option>
+                    </select>
+
+                    <div class="biblioteca-vista-toggle" role="group" aria-label="Modo de exibição nas prateleiras">
+                        <button type="button" class="vista-btn ativa" data-vista="lombadas">Lombadas</button>
+                        <button type="button" class="vista-btn" data-vista="capas">Capas</button>
+                    </div>
+
+                </div>
+
+                <div class="biblioteca-barra-info">
+                    <div class="biblioteca-legendas">
+                        <span><i class="dot-disp disponivel"></i> Disponível</span>
+                        <span><i class="dot-disp emprestado"></i> Emprestado</span>
+                    </div>
+                    <span id="biblioteca-contador">Carregando acervo...</span>
+                </div>
+
+                <!-- ESTANTES RENDERIZADAS -->
+
+                <div id="estantes-lista"></div>
+
+            </div>
+
+        </section>
+
+
+        <!-- ENCERRAMENTO -->
+
+        <section class="materials-closing">
+
+            <div class="container">
+
+                <span class="section-index">
+                    LAEF · RECURSOS E EXPERIMENTAÇÃO
+                </span>
+
+                <h2>
+                    Estudo teórico
+                    e prática experimental.
+                </h2>
+
+                <a href="materiais.html" class="button-primary">
+                    Ver Materiais e Experimentos
+                    <span>↗</span>
+                </a>
+
+            </div>
+
+        </section>
+
+    </main>
+
+
+    <!-- FICHA CATALOGRÁFICA -->
+
+    <dialog id="modal-ficha" class="ficha-dialog">
+
+        <div class="ficha-sheet">
+
+            <button type="button" id="fechar-ficha" class="ficha-close" aria-label="Fechar ficha catalográfica">
+                ×
+            </button>
+
+            <div class="ficha-topo">
+                <span class="ficha-lab">LAEF · UFPE-CAA · FICHA CATALOGRÁFICA</span>
+                <span id="ficha-cdd">CDD 535</span>
+            </div>
+
+            <div class="ficha-grid">
+
+                <aside>
+                    <div id="ficha-capa-area"></div>
+                    <span id="ficha-status" class="ficha-status">Disponível</span>
+                </aside>
+
+                <div class="ficha-detalhes">
+                    <h3 id="ficha-titulo"></h3>
+                    <p id="ficha-autor" class="ficha-autor"></p>
+
+                    <dl class="ficha-dados">
+                        <div>
+                            <dt>Estante</dt>
+                            <dd id="ficha-estante"></dd>
+                        </div>
+                        <div>
+                            <dt>Notação / Chamada</dt>
+                            <dd id="ficha-chamada"></dd>
+                        </div>
+                        <div>
+                            <dt>Nº de Tombo</dt>
+                            <dd id="ficha-tombo"></dd>
+                        </div>
+                        <div>
+                            <dt>Editora / Ano</dt>
+                            <dd id="ficha-editora"></dd>
+                        </div>
+                        <div>
+                            <dt>Edição / Extensão</dt>
+                            <dd id="ficha-edicao"></dd>
+                        </div>
+                        <div>
+                            <dt>ISBN</dt>
+                            <dd id="ficha-isbn"></dd>
+                        </div>
+                        <div>
+                            <dt>Assuntos</dt>
+                            <dd id="ficha-assuntos"></dd>
+                        </div>
+                        <div id="ficha-linha-devolucao" hidden>
+                            <dt>Devolução prevista</dt>
+                            <dd id="ficha-devolucao"></dd>
+                        </div>
+                    </dl>
+
+                    <p id="ficha-resumo" class="ficha-resumo"></p>
+                </div>
+
+            </div>
+
+        </div>
+
+    </dialog>
+
+
+    <!-- RODAPÉ -->
+
+    <footer class="footer">
+
+        <div class="container footer-content">
+
+            <div class="footer-brand">
+
+                <strong>LAEF</strong>
+
+                <p>
+                    Laboratório de Ensino de Física Marta Pernambuco
+                    <br>
+                    UFPE · Centro Acadêmico do Agreste
+                </p>
+
+            </div>
+
+            <!-- ACESSO ADMINISTRATIVO -->
+
+            <a href="adm/login.html" class="admin-access">
+
+                <svg
+                    xmlns="http://www.w3.org/2000/svg"
+                    width="13"
+                    height="13"
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="1.6"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                    aria-hidden="true">
+
+                    <rect x="4" y="10" width="16" height="11" rx="2"/>
+                    <path d="M8 10V7a4 4 0 0 1 8 0v3"/>
+
+                </svg>
+
+                <span>Acesso administrativo</span>
+
+            </a>
+
+            <div class="footer-bottom">
+
+                <span>
+                    © 2026 LAEF. Todos os direitos reservados.
+                </span>
+
+                <span>
+                    Caruaru · Pernambuco · Brasil
+                </span>
+
+            </div>
+
+        </div>
+
+    </footer>
+
+</body>
+
+</html>

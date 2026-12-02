@@ -1,0 +1,152 @@
+
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Horários dos Monitores | LAEF</title>
+
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/monitores.css">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,400;0,500;1,400&display=swap" rel="stylesheet">
+</head>
+
+<body>
+
+    <header class="header">
+        <div class="container header-content">
+
+        <a href="index.html" class="brand">
+            
+            <div class="brand-logo">
+                    <img src="assets/img/logo.png" alt="Logo LAEF">
+                </div>
+
+                <div class="brand-text">
+                    <strong>LAEF</strong>
+                    <span>Laboratório de Ensino de Física <br> Marta Pernambuco</span>
+                </div>
+
+        </a>
+
+            <nav class="navigation">
+                <a href="index.html">Início</a>
+                <a href="sobre.html">Sobre</a>
+                <a href="monitores.html"class="active">Horário dos Monitores</a>
+                <a href="ensino.html">Ensino</a>
+                <a href="pesquisa.html">Pesquisa</a>
+                <a href="extensao.html">Extensão</a>
+                <a href="publicacoes.html">Publicações</a>
+                <a href="materiais.html">Materiais e Experimentos</a>
+                <a href="biblioteca.html">Biblioteca</a>
+                <a href="equipe.html">Equipe</a>
+                <a href="agenda.html">Agenda</a>
+            </nav>
+
+        </div>
+    </header>
+
+    <main>
+
+        <section class="monitores-hero">
+            <div class="container">
+                <span class="section-index">LAEF · PRESENÇA DE MONITORES</span>
+
+                <h1>
+                    Horários dos monitores
+                </h1>
+                    Confira a disponibilidade dos monitores
+                    durante a semana.
+                
+            </div>
+        </section>
+
+        <section class="monitores-content">
+            <div class="container">
+
+                <div class="monitores-heading">
+                    <div>
+                        <span class="section-index">01 / GRADE SEMANAL</span>
+                        <h2>Quando nos encontrar?</h2>
+                    </div>
+
+                    <p>
+
+                    </p>
+                </div>
+
+                <div class="monitores-filtros">
+
+                    <label for="filtro-dia">Dia da semana</label>
+
+                    <select id="filtro-dia">
+                        <option value="todos">Todos os dias</option>
+                        <option value="segunda">Segunda-feira</option>
+                        <option value="terca">Terça-feira</option>
+                        <option value="quarta">Quarta-feira</option>
+                        <option value="quinta">Quinta-feira</option>
+                        <option value="sexta">Sexta-feira</option>
+                        <option value="sabado">Sábado</option>
+                    </select>
+
+                </div>
+
+                <div class="monitores-tabela-container">
+
+                    <table class="monitores-tabela">
+
+                        <thead>
+                            <tr>
+                                <th>Monitor</th>
+                                <th>Segunda</th>
+                                <th>Terça</th>
+                                <th>Quarta</th>
+                                <th>Quinta</th>
+                                <th>Sexta</th>
+                                <th>Sábado</th>
+                            </tr>
+                        </thead>
+
+                        <tbody id="monitores-lista">
+                            <tr>
+                                <td colspan="7">
+                                    Os horários dos monitores
+                                    serão apresentados aqui.
+                                </td>
+                            </tr>
+                        </tbody>
+
+                    </table>
+
+                </div>
+
+                <div class="monitores-legenda">
+                    <span>Os horários serão atualizados pela equipe do LAEF</span>
+                </div>
+
+            </div>
+        </section>
+
+    </main>
+
+    <footer class="footer">
+        <div class="container footer-content">
+            <div class="footer-brand">
+                <strong>LAEF</strong>
+                <p>
+                    Laboratório de Ensino de Física Marta Pernambuco<br>
+                    UFPE · Centro Acadêmico do Agreste
+                </p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="js/main.js" defer></script>
+    <script type="module" src="js/monitores.js"></script>
+
+</body>
+</html>

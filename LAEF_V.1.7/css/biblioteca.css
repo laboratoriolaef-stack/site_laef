@@ -1,0 +1,521 @@
+/* =========================================================
+   BIBLIOTECA LAEF — PRATELEIRAS, LOMBADAS, CAPAS E FICHA
+   ========================================================= */
+
+.biblioteca-controles {
+    display: grid;
+    grid-template-columns: 2fr 1fr 1fr auto;
+    gap: 0.9rem;
+    align-items: center;
+    margin-top: 2rem;
+}
+
+.biblioteca-select {
+    width: 100%;
+    min-height: 48px;
+    padding: 0 1rem;
+    border-radius: 6px;
+    border: 1px solid rgba(255, 255, 255, 0.14);
+    background: rgba(255, 255, 255, 0.03);
+    color: inherit;
+    font-family: 'DM Sans', sans-serif;
+    font-size: 0.92rem;
+    cursor: pointer;
+}
+
+.biblioteca-select option {
+    background: #14161a;
+    color: #f5f5f5;
+}
+
+.biblioteca-vista-toggle {
+    display: inline-flex;
+    border-radius: 6px;
+    overflow: hidden;
+    border: 1px solid rgba(255, 255, 255, 0.14);
+    background: rgba(255, 255, 255, 0.03);
+}
+
+.vista-btn {
+    min-height: 48px;
+    padding: 0 0.95rem;
+    border: none;
+    background: transparent;
+    color: inherit;
+    font-family: 'DM Sans', sans-serif;
+    font-size: 0.86rem;
+    font-weight: 500;
+    cursor: pointer;
+    opacity: 0.72;
+    transition: background 0.2s ease, opacity 0.2s ease;
+}
+
+.vista-btn.ativa {
+    background: rgba(255, 255, 255, 0.1);
+    opacity: 1;
+}
+
+.biblioteca-barra-info {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: center;
+    gap: 1rem;
+    margin: 1.25rem 0 2.5rem;
+    font-size: 0.86rem;
+    opacity: 0.8;
+}
+
+.biblioteca-legenda {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 1.25rem;
+}
+
+.biblioteca-legenda span {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.45rem;
+}
+
+.dot-disp {
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+}
+
+.dot-disp.disponivel {
+    background: #22c55e;
+}
+
+.dot-disp.emprestado {
+    background: #f59e0b;
+}
+
+/* =========================================================
+   SEÇÃO DE CADA ESTANTE (PRATELEIRAS SIMPLES E NÍTIDAS)
+   ========================================================= */
+
+.estante-bloco {
+    margin-bottom: 3.5rem;
+}
+
+.estante-cabecalho {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: baseline;
+    gap: 0.75rem;
+    margin-bottom: 1.25rem;
+    padding-bottom: 0.7rem;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.12);
+}
+
+.estante-titulo-grupo {
+    display: flex;
+    align-items: baseline;
+    gap: 0.75rem;
+}
+
+.estante-tag {
+    font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+    font-size: 0.74rem;
+    letter-spacing: 0.08em;
+    padding: 0.2rem 0.5rem;
+    border-radius: 4px;
+    background: rgba(255, 255, 255, 0.06);
+    border: 1px solid rgba(255, 255, 255, 0.12);
+}
+
+.estante-nome {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.38rem;
+    font-weight: 500;
+    margin: 0;
+}
+
+.estante-total {
+    font-size: 0.84rem;
+    opacity: 0.7;
+}
+
+.prateleira-container {
+    background: rgba(255, 255, 255, 0.015);
+    border-radius: 6px 6px 0 0;
+    padding: 1.1rem 1rem 0;
+}
+
+.prateleira-fileira {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: flex-end;
+    gap: 1.25rem;
+    min-height: 220px;
+}
+
+/* Prancha horizontal da prateleira */
+.prateleira-regua {
+    height: 12px;
+    margin-top: 0.35rem;
+    background: linear-gradient(180deg, #3c2b1e 0%, #241911 100%);
+    border-top: 1px solid rgba(255, 255, 255, 0.14);
+    border-radius: 0 0 4px 4px;
+    box-shadow: 0 10px 18px rgba(0, 0, 0, 0.45);
+}
+
+/* =========================================================
+   MODO 1: LOMBADAS NA ESTANTE
+   ========================================================= */
+
+.prateleira-fileira.modo-lombadas {
+    gap: 0.45rem;
+    align-items: flex-end;
+}
+
+.lombada-btn {
+    width: 48px;
+    height: 210px;
+    padding: 0.55rem 0.25rem 2.3rem;
+    border: none;
+    border-radius: 2px 4px 4px 2px;
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: space-between;
+    cursor: pointer;
+    color: #f8fafc;
+    background: var(--cor-livro, #27303f);
+    box-shadow:
+        inset 2px 0 4px rgba(255, 255, 255, 0.12),
+        inset -3px 0 6px rgba(0, 0, 0, 0.5),
+        2px 4px 10px rgba(0, 0, 0, 0.45);
+    transition: transform 0.18s ease;
+}
+
+.lombada-btn:nth-child(3n + 2) {
+    height: 198px;
+}
+
+.lombada-btn:nth-child(4n + 3) {
+    height: 216px;
+}
+
+.lombada-btn:hover,
+.lombada-btn:focus-visible {
+    transform: translateY(-10px);
+    outline: none;
+}
+
+.lombada-titulo-vertical {
+    writing-mode: vertical-rl;
+    transform: rotate(180deg);
+    font-family: 'DM Sans', sans-serif;
+    font-size: 0.72rem;
+    font-weight: 600;
+    letter-spacing: 0.02em;
+    max-height: 145px;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+.lombada-ponto {
+    width: 7px;
+    height: 7px;
+    border-radius: 50%;
+    flex-shrink: 0;
+}
+
+.lombada-ponto.disponivel {
+    background: #22c55e;
+}
+
+.lombada-ponto.emprestado {
+    background: #f59e0b;
+}
+
+.lombada-etiqueta {
+    position: absolute;
+    bottom: 6px;
+    left: 4px;
+    right: 4px;
+    background: #f8f6f0;
+    color: #18181b;
+    font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+    font-size: 0.56rem;
+    font-weight: 700;
+    text-align: center;
+    padding: 2px 1px;
+    border-radius: 2px;
+    line-height: 1.1;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+/* =========================================================
+   MODO 2: CAPAS DE FRENTE NA ESTANTE
+   ========================================================= */
+
+.capa-btn {
+    width: 148px;
+    height: 208px;
+    padding: 0;
+    border: none;
+    border-radius: 2px 6px 6px 2px;
+    overflow: hidden;
+    position: relative;
+    cursor: pointer;
+    background: var(--cor-livro, #27303f);
+    box-shadow:
+        inset 6px 0 10px rgba(0, 0, 0, 0.45),
+        4px 6px 14px rgba(0, 0, 0, 0.5);
+    transition: transform 0.2s ease;
+}
+
+.capa-btn:hover,
+.capa-btn:focus-visible {
+    transform: translateY(-8px);
+    outline: none;
+}
+
+.capa-img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+}
+
+.capa-fallback {
+    width: 100%;
+    height: 100%;
+    padding: 0.85rem 0.75rem 2.4rem;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    text-align: left;
+    color: #fff;
+    background: linear-gradient(155deg, var(--cor-livro, #27303f) 0%, #13161c 100%);
+}
+
+.capa-fallback-titulo {
+    font-family: 'Playfair Display', serif;
+    font-size: 0.84rem;
+    line-height: 1.25;
+    margin: 0;
+    display: -webkit-box;
+    -webkit-line-clamp: 4;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+}
+
+.capa-fallback-autor {
+    font-size: 0.7rem;
+    opacity: 0.8;
+    margin: 0;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+.capa-ponto {
+    position: absolute;
+    top: 7px;
+    right: 7px;
+    width: 9px;
+    height: 9px;
+    border-radius: 50%;
+    border: 1.5px solid rgba(255, 255, 255, 0.88);
+    z-index: 2;
+}
+
+.capa-ponto.disponivel {
+    background: #22c55e;
+}
+
+.capa-ponto.emprestado {
+    background: #f59e0b;
+}
+
+.capa-etiqueta {
+    position: absolute;
+    bottom: 7px;
+    left: 50%;
+    transform: translateX(-50%);
+    background: #f8f6f0;
+    color: #18181b;
+    font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+    font-size: 0.64rem;
+    font-weight: 700;
+    padding: 2px 6px;
+    border-radius: 2px;
+    white-space: nowrap;
+    box-shadow: 0 2px 5px rgba(0, 0, 0, 0.6);
+    z-index: 2;
+}
+
+/* =========================================================
+   FICHA CATALOGRÁFICA MODAL
+   ========================================================= */
+
+.ficha-dialog {
+    border: 1px solid rgba(255, 255, 255, 0.14);
+    border-radius: 10px;
+    padding: 0;
+    max-width: 720px;
+    width: calc(100% - 2rem);
+    background: #f6f3ec;
+    color: #1c1917;
+    box-shadow: 0 25px 60px rgba(0, 0, 0, 0.8);
+}
+
+.ficha-dialog::backdrop {
+    background: rgba(0, 0, 0, 0.75);
+    backdrop-filter: blur(2px);
+}
+
+.ficha-sheet {
+    padding: 1.8rem;
+    position: relative;
+}
+
+.ficha-close {
+    position: absolute;
+    top: 1rem;
+    right: 1.25rem;
+    background: none;
+    border: none;
+    font-size: 1.65rem;
+    line-height: 1;
+    color: #44403c;
+    cursor: pointer;
+}
+
+.ficha-topo {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 1rem;
+    padding-bottom: 0.65rem;
+    margin-bottom: 1.35rem;
+    padding-right: 2rem;
+    border-bottom: 1.5px solid #991b1b;
+    font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+    font-size: 0.75rem;
+    font-weight: 700;
+    color: #57534e;
+}
+
+.ficha-grid {
+    display: grid;
+    grid-template-columns: 160px 1fr;
+    gap: 1.5rem;
+}
+
+.ficha-capa-img {
+    width: 100%;
+    height: 224px;
+    object-fit: cover;
+    border-radius: 3px 7px 7px 3px;
+    box-shadow: 4px 8px 18px rgba(0, 0, 0, 0.3);
+    display: block;
+}
+
+.ficha-capa-box {
+    width: 100%;
+    height: 224px;
+    border-radius: 3px 7px 7px 3px;
+    padding: 1rem;
+    color: #fff;
+    font-family: 'Playfair Display', serif;
+    font-size: 0.92rem;
+    line-height: 1.3;
+    display: flex;
+    align-items: flex-end;
+    box-shadow: 4px 8px 18px rgba(0, 0, 0, 0.3);
+}
+
+.ficha-status {
+    display: block;
+    margin-top: 0.65rem;
+    text-align: center;
+    padding: 0.3rem 0.5rem;
+    border-radius: 4px;
+    font-size: 0.78rem;
+    font-weight: 700;
+    color: #fff;
+}
+
+.ficha-status.disponivel {
+    background: #15803d;
+}
+
+.ficha-status.emprestado {
+    background: #b45309;
+}
+
+.ficha-detalhes h3 {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.4rem;
+    margin: 0 0 0.25rem;
+    color: #18181b;
+}
+
+.ficha-autor {
+    margin: 0 0 1rem;
+    font-size: 0.95rem;
+    color: #57534e;
+}
+
+.ficha-dados {
+    margin: 0;
+    border-top: 1px solid #d6d3d1;
+}
+
+.ficha-dados > div {
+    display: grid;
+    grid-template-columns: 145px 1fr;
+    gap: 0.5rem;
+    padding: 0.42rem 0;
+    border-bottom: 1px solid #e7e5e4;
+    font-size: 0.85rem;
+}
+
+.ficha-dados dt {
+    font-weight: 600;
+    color: #57534e;
+}
+
+.ficha-dados dd {
+    margin: 0;
+    color: #1c1917;
+}
+
+.ficha-resumo {
+    margin: 1rem 0 0;
+    font-size: 0.88rem;
+    line-height: 1.55;
+    color: #292524;
+}
+
+@media (max-width: 820px) {
+    .biblioteca-controles {
+        grid-template-columns: 1fr 1fr;
+    }
+}
+
+@media (max-width: 640px) {
+    .biblioteca-controles {
+        grid-template-columns: 1fr;
+    }
+
+    .ficha-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .ficha-capa-img,
+    .ficha-capa-box {
+        max-width: 165px;
+    }
+}
