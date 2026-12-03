@@ -437,7 +437,7 @@
 
 
 /* ==================================================
-   09. PRÉ-VISUALIZAÇÃO DA IMAGEM
+   09. PRÉ-VISUALIZAÇÃO DA IMAGEM E DO PDF
 ================================================== */
 
 .destaque-preview {
@@ -480,13 +480,74 @@
     gap: 12px;
 }
 
-#imagem-nome {
+.destaque-preview-buttons {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 8px;
+}
+
+#imagem-nome,
+#arquivo-nome {
     min-width: 0;
 
-    color: var(--dest-muted);
+    color: var(--dest-text);
 
     font-size: 12px;
+    font-weight: 500;
     overflow-wrap: anywhere;
+}
+
+#arquivo-link-atual {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 34px;
+    padding: 6px 12px;
+    background: var(--dest-white);
+    border: 1px solid var(--dest-accent);
+    border-radius: 3px;
+    color: var(--dest-primary);
+    font-size: 12px;
+    font-weight: 600;
+    text-decoration: none;
+}
+
+#arquivo-link-atual:hover {
+    background: #EFF6FF;
+}
+
+#remover-arquivo {
+    min-height: 34px;
+    padding: 6px 12px;
+    background: var(--dest-white);
+    border: 1px solid var(--dest-border);
+    border-radius: 3px;
+    color: var(--dest-danger) !important;
+    font-size: 12px;
+    font-weight: 600;
+    cursor: pointer;
+}
+
+#remover-arquivo:hover {
+    background: var(--dest-danger-bg) !important;
+    border-color: var(--dest-danger) !important;
+}
+
+.destaque-pdf-badge {
+    display: inline-block;
+    margin-top: 6px;
+    padding: 3px 8px;
+    background: #EFF6FF;
+    border: 1px solid #BFDBFE;
+    border-radius: 3px;
+    color: var(--dest-secondary);
+    font-size: 11px;
+    font-weight: 600;
+    max-width: 300px;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
 }
 
 

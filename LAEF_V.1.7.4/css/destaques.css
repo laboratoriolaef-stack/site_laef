@@ -668,6 +668,74 @@
     white-space: pre-line;
 }
 
+.blog-modal-attachment {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 14px;
+    flex-wrap: wrap;
+    margin-top: 26px;
+    padding: 14px 18px;
+    background: var(--dest-bg);
+    border: 1px solid var(--dest-border);
+    border-left: 3px solid var(--dest-accent);
+    border-radius: 4px;
+}
+
+.blog-modal-attachment-info {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    min-width: 0;
+}
+
+.blog-modal-attachment-badge {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding: 3px 8px;
+    background: var(--dest-primary);
+    color: var(--dest-white);
+    border-radius: 3px;
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 0.8px;
+    text-transform: uppercase;
+    flex-shrink: 0;
+}
+
+.blog-modal-attachment-name {
+    color: var(--dest-primary);
+    font-size: 13.5px;
+    font-weight: 600;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+.blog-modal-attachment-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 8px 14px;
+    background: var(--dest-white);
+    border: 1px solid var(--dest-accent);
+    border-radius: 4px;
+    color: var(--dest-primary);
+    font-size: 12.5px;
+    font-weight: 600;
+    text-decoration: none;
+    transition: background-color 0.2s ease, color 0.2s ease;
+}
+
+.blog-modal-attachment-btn:hover,
+.blog-modal-attachment-btn:focus-visible {
+    background: var(--dest-primary);
+    border-color: var(--dest-primary);
+    color: var(--dest-white);
+    outline: none;
+}
+
 .blog-modal-actions {
     display: flex;
     align-items: center;

@@ -1,4 +1,3 @@
-
 /* ==========================================
    LAEF — IDENTIDADE VISUAL
    Minimalista editorial
@@ -70,7 +69,7 @@ button {
 }
 
 .container {
-    width: min(90%, var(--container));
+    width: min(92%, var(--container));
     margin: auto;
 }
 
@@ -92,16 +91,19 @@ button {
 }
 
 .header-content {
-    min-height: 90px;
+    min-height: 84px;
+    padding: 10px 0;
     display: flex;
     align-items: center;
     justify-content: space-between;
+    gap: 20px;
 }
 
 .brand {
-    display: flex;
+    display: inline-flex;
     align-items: center;
-    gap: 12px;
+    gap: 11px;
+    flex-shrink: 0;
 }
 
 .brand-symbol {
@@ -118,33 +120,46 @@ button {
 .brand-text {
     display: flex;
     flex-direction: column;
+    align-items: flex-start;
+    text-align: left;
+    max-width: 185px;
 }
 
 .brand-text strong {
-    font-size: 23px;
+    font-size: 20px;
     letter-spacing: 2px;
-    line-height: 1.2;
-    text-align: center;
+    line-height: 1.1;
+    text-align: left;
+    color: var(--navy);
 }
 
 .brand-text span {
-    font-size: 9px;
+    margin-top: 3px;
+    font-size: 10px;
     color: var(--gray);
-    letter-spacing: .3px;
-    text-align: center;
+    letter-spacing: .2px;
+    line-height: 1.25;
+    text-align: left;
 }
 
 .navigation {
     display: flex;
     align-items: center;
-    gap: 27px;
+    justify-content: flex-end;
+    flex-wrap: wrap;
+    gap: 6px 14px;
+    min-width: 0;
 }
 
 .navigation a {
+    display: inline-flex;
+    align-items: center;
     font-size: 12px;
     font-weight: 500;
     color: #596473;
-    transition: .3s;
+    white-space: nowrap;
+    padding: 4px 0;
+    transition: .25s ease;
 }
 
 .navigation a:hover,
@@ -156,6 +171,15 @@ button {
     font-weight: 700;
 }
 
+@media (max-width: 1280px) {
+    .navigation {
+        gap: 6px 10px;
+    }
+
+    .navigation a {
+        font-size: 11.5px;
+    }
+}
 
 .logo {
     display: flex;
@@ -164,15 +188,23 @@ button {
 }
 
 .logo img {
-    width: 700px;
-    height: 700px;
+    max-width: 100%;
+    height: auto;
     object-fit: contain;
 }
 
 /* LOGO DO CABEÇALHO */
+.brand-logo {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+}
+
 .brand-logo img {
-    width: 55px;
-    height: 55px;
+    display: block;
+    width: 48px;
+    height: 48px;
     object-fit: contain;
 }
 

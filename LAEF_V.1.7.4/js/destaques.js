@@ -30,6 +30,9 @@ const el = {
     modalTitulo: document.getElementById("modal-titulo"),
     modalSubtitulo: document.getElementById("modal-subtitulo"),
     modalDescricao: document.getElementById("modal-descricao"),
+    modalAnexo: document.getElementById("modal-anexo"),
+    modalArquivoNome: document.getElementById("modal-arquivo-nome"),
+    modalArquivoLink: document.getElementById("modal-arquivo-link"),
     modalLink: document.getElementById("modal-link"),
     fecharModal: document.getElementById("fechar-modal"),
     fecharModalRodape: document.getElementById("fechar-modal-rodape")
@@ -41,6 +44,16 @@ function normalizarTexto(valor = "") {
         .replace(/[\u0300-\u036f]/g, "")
         .toLowerCase()
         .trim();
+}
+
+function aplicarCategoriaElemento(elemento, categoria) {
+    if (!elemento) return;
+    const slug = normalizarTexto(categoria);
+    if (slug) {
+        elemento.setAttribute("data-cat", slug);
+    } else {
+        elemento.removeAttribute("data-cat");
+    }
 }
 
 function formatarDataBR(data) {
@@ -56,7 +69,7 @@ function estimarLeitura(texto = "") {
     return `${minutos} min de leitura`;
 }
 
-function obterImagemSegura(valor) {
+function obterUrlSegura(valor) {
     if (!valor) return "";
     try {
         const url = new URL(valor, window.location.href);
@@ -95,6 +108,7 @@ function criarMeta(item) {
         const tag = document.createElement("span");
         tag.className = "blog-tag";
         tag.textContent = item.categoria;
+        aplicarCategoriaElemento(tag, item.categoria);
         meta.appendChild(tag);
     }
 
@@ -115,7 +129,7 @@ function criarMeta(item) {
 
 function criarDestaquePrincipal(item) {
     const article = document.createElement("article");
-    const urlImg = obterImagemSegura(item.imagem_url);
+    const urlImg = obterUrlSegura(item.imagem_url);
     article.className = urlImg ? "featured-article" : "featured-article sem-imagem";
 
     if (urlImg) {
@@ -194,7 +208,7 @@ function criarCardArtigo(item) {
     const card = document.createElement("article");
     card.className = "blog-card";
 
-    const urlImg = obterImagemSegura(item.imagem_url);
+    const urlImg = obterUrlSegura(item.imagem_url);
     if (urlImg) {
         const media = document.createElement("div");
         media.className = "blog-card-media";
@@ -263,8 +277,10 @@ function criarCardArtigo(item) {
 function abrirArtigo(item) {
     if (!el.modal) return;
 
-    el.modalCategoria.textContent = item.categoria || "Destaque";
+    const rotuloCategoria = item.categoria || "Destaque";
+    el.modalCategoria.textContent = rotuloCategoria;
     el.modalCategoria.hidden = !item.categoria;
+    aplicarCategoriaElemento(el.modalCategoria, item.categoria);
 
     const dataFmt = formatarDataBR(item.data_publicacao);
     el.modalData.textContent = dataFmt;
@@ -272,7 +288,7 @@ function abrirArtigo(item) {
 
     el.modalLeitura.textContent = estimarLeitura(item.descricao);
 
-    const urlImg = obterImagemSegura(item.imagem_url);
+    const urlImg = obterUrlSegura(item.imagem_url);
     if (urlImg) {
         el.modalImg.src = urlImg;
         el.modalImg.alt = item.imagem_alt || item.titulo || "";
@@ -292,6 +308,18 @@ function abrirArtigo(item) {
     }
 
     el.modalDescricao.textContent = item.descricao || "";
+
+    const urlArquivo = obterUrlSegura(item.arquivo_url);
+    if (el.modalAnexo && el.modalArquivoLink && el.modalArquivoNome) {
+        if (urlArquivo) {
+            el.modalArquivoNome.textContent = item.arquivo_nome || "Documento PDF anexado";
+            el.modalArquivoLink.href = urlArquivo;
+            el.modalAnexo.hidden = false;
+        } else {
+            el.modalArquivoLink.removeAttribute("href");
+            el.modalAnexo.hidden = true;
+        }
+    }
 
     const destino = resolverLink(item.link);
     if (destino) {
@@ -316,14 +344,16 @@ function abrirArtigo(item) {
 
 function filtrarPublicacoes() {
     const termo = normalizarTexto(el.busca?.value || "");
+    const catAlvo = normalizarTexto(categoriaAtiva);
 
     return publicacoes.filter(item => {
-        const matchCat = !categoriaAtiva || item.categoria === categoriaAtiva;
+        const matchCat = !catAlvo || normalizarTexto(item.categoria) === catAlvo;
         const texto = normalizarTexto([
             item.titulo,
             item.subtitulo,
             item.descricao,
-            item.categoria
+            item.categoria,
+            item.arquivo_nome
         ].join(" "));
         const matchBusca = !termo || texto.includes(termo);
         return matchCat && matchBusca;

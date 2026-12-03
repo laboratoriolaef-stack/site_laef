@@ -12,8 +12,10 @@ import { supabase } from "./config.js";
 
 const TABELA = "destaques";
 const BUCKET = "imagens-destaques";
+const BUCKET_ARQUIVOS = "arquivos-destaques";
 
 const TAMANHO_MAXIMO = 5 * 1024 * 1024;
+const TAMANHO_MAXIMO_PDF = 15 * 1024 * 1024;
 
 const TIPOS_PERMITIDOS = [
     "image/jpeg",
@@ -21,8 +23,13 @@ const TIPOS_PERMITIDOS = [
     "image/webp"
 ];
 
+const TIPOS_PDF_PERMITIDOS = [
+    "application/pdf"
+];
+
 let destaques = [];
 let imagemRemovida = false;
+let arquivoRemovido = false;
 let previewURL = null;
 let processando = false;
 
@@ -57,6 +64,16 @@ const elementos = {
     imagemNome: document.getElementById("imagem-nome"),
 
     removerImagem: document.getElementById("remover-imagem"),
+
+    arquivo: document.getElementById("arquivo"),
+    arquivoAtual: document.getElementById("arquivo-atual"),
+    arquivoNomeAtual: document.getElementById("arquivo-nome-atual"),
+    arquivoPreviewContainer: document.getElementById(
+        "arquivo-preview-container"
+    ),
+    arquivoNome: document.getElementById("arquivo-nome"),
+    arquivoLinkAtual: document.getElementById("arquivo-link-atual"),
+    removerArquivo: document.getElementById("remover-arquivo"),
 
     link: document.getElementById("link"),
     textoBotao: document.getElementById("texto_botao"),
@@ -107,11 +124,11 @@ const elementos = {
 function escaparHTML(valor = "") {
 
     return String(valor ?? "")
-        .replaceAll("&", "&amp;")
-        .replaceAll("<", "&lt;")
-        .replaceAll(">", "&gt;")
-        .replaceAll('"', "&quot;")
-        .replaceAll("'", "&#39;");
+        .replaceAll("&", "&")
+        .replaceAll("<", "<")
+        .replaceAll(">", ">")
+        .replaceAll('-', "-")
+        .replaceAll("'", "'");
 
 }
 
@@ -170,6 +187,10 @@ function definirProcessamento(estado) {
     elementos.cancelar.disabled = estado;
     elementos.limpar.disabled = estado;
     elementos.removerImagem.disabled = estado;
+
+    if (elementos.removerArquivo) {
+        elementos.removerArquivo.disabled = estado;
+    }
 
     elementos.lista
         .querySelectorAll("button")
@@ -254,7 +275,7 @@ async function verificarAdministrador() {
 
 
 /* ==================================================
-   05. VALIDAÇÃO DE IMAGENS
+   05. VALIDAÇÃO DE IMAGENS E PDF
 ================================================== */
 
 function validarImagem(arquivo) {
@@ -278,6 +299,50 @@ function validarImagem(arquivo) {
         );
 
     }
+
+}
+
+
+function validarPDF(arquivo) {
+
+    if (!arquivo) {
+        return;
+    }
+
+    const tipoValido =
+        TIPOS_PDF_PERMITIDOS.includes(arquivo.type) ||
+        String(arquivo.name || "").toLowerCase().endsWith(".pdf");
+
+    if (!tipoValido) {
+
+        throw new Error(
+            "Formato inválido. Envie apenas arquivos em PDF."
+        );
+
+    }
+
+    if (arquivo.size > TAMANHO_MAXIMO_PDF) {
+
+        throw new Error(
+            "O arquivo PDF deve possuir no máximo 15 MB."
+        );
+
+    }
+
+}
+
+
+function sanitizarNomePDF(nome = "documento.pdf") {
+
+    const limpo = String(nome)
+        .normalize("NFD")
+        .replace(/[\u0300-\u036f]/g, "")
+        .replace(/[^a-zA-Z0-9._-]/g, "_")
+        .replace(/_+/g, "_");
+
+    return limpo.toLowerCase().endsWith(".pdf")
+        ? limpo
+        : `${limpo}.pdf`;
 
 }
 
@@ -350,7 +415,7 @@ function imagemSegura(valor) {
 
 
 /* ==================================================
-   07. PRÉ-VISUALIZAÇÃO DA IMAGEM
+   07. PRÉ-VISUALIZAÇÃO DA IMAGEM E DO PDF
 ================================================== */
 
 function liberarPreview() {
@@ -386,6 +451,48 @@ function ocultarPreview() {
     elementos.imagemNome.textContent = "";
 
     elementos.imagemPreviewContainer.hidden = true;
+
+}
+
+
+function mostrarPreviewArquivo(nome = "", url = "") {
+
+    if (!elementos.arquivoPreviewContainer) {
+        return;
+    }
+
+    elementos.arquivoNome.textContent = nome || "Documento PDF";
+
+    if (elementos.arquivoLinkAtual) {
+        const urlSegura = imagemSegura(url);
+        if (urlSegura) {
+            elementos.arquivoLinkAtual.href = urlSegura;
+            elementos.arquivoLinkAtual.hidden = false;
+        } else {
+            elementos.arquivoLinkAtual.removeAttribute("href");
+            elementos.arquivoLinkAtual.hidden = true;
+        }
+    }
+
+    elementos.arquivoPreviewContainer.hidden = false;
+
+}
+
+
+function ocultarPreviewArquivo() {
+
+    if (!elementos.arquivoPreviewContainer) {
+        return;
+    }
+
+    elementos.arquivoNome.textContent = "";
+
+    if (elementos.arquivoLinkAtual) {
+        elementos.arquivoLinkAtual.removeAttribute("href");
+        elementos.arquivoLinkAtual.hidden = true;
+    }
+
+    elementos.arquivoPreviewContainer.hidden = true;
 
 }
 
@@ -449,6 +556,63 @@ elementos.removerImagem.addEventListener("click", () => {
 });
 
 
+elementos.arquivo?.addEventListener("change", () => {
+
+    const pdf = elementos.arquivo.files[0];
+
+    if (!pdf) {
+        return;
+    }
+
+    try {
+
+        validarPDF(pdf);
+
+        arquivoRemovido = false;
+
+        mostrarPreviewArquivo(pdf.name, "");
+
+        exibirMensagem(elementos.formMensagem);
+
+    } catch (erro) {
+
+        elementos.arquivo.value = "";
+
+        exibirMensagem(
+            elementos.formMensagem,
+            erro.message,
+            "error"
+        );
+
+        ocultarPreviewArquivo();
+
+        if (elementos.arquivoAtual?.value && !arquivoRemovido) {
+
+            mostrarPreviewArquivo(
+                elementos.arquivoNomeAtual?.value || "Documento PDF cadastrado",
+                elementos.arquivoAtual.value
+            );
+
+        }
+
+    }
+
+});
+
+
+elementos.removerArquivo?.addEventListener("click", () => {
+
+    if (elementos.arquivo) {
+        elementos.arquivo.value = "";
+    }
+
+    arquivoRemovido = true;
+
+    ocultarPreviewArquivo();
+
+});
+
+
 /* ==================================================
    08. UPLOAD PARA O SUPABASE STORAGE
 ================================================== */
@@ -507,13 +671,61 @@ async function enviarImagem(arquivo) {
 }
 
 
+async function enviarArquivoPDF(arquivo) {
+
+    if (!arquivo) {
+        return null;
+    }
+
+    validarPDF(arquivo);
+
+    const nomeSanitizado = sanitizarNomePDF(arquivo.name);
+    const caminho = `destaques/${crypto.randomUUID()}-${nomeSanitizado}`;
+
+    const { error } = await supabase.storage
+        .from(BUCKET_ARQUIVOS)
+        .upload(caminho, arquivo, {
+
+            cacheControl: "3600",
+
+            contentType: "application/pdf",
+
+            upsert: false
+
+        });
+
+    if (error) {
+
+        throw new Error(
+            `Erro ao enviar PDF: ${error.message}`
+        );
+
+    }
+
+    const { data } = supabase.storage
+        .from(BUCKET_ARQUIVOS)
+        .getPublicUrl(caminho);
+
+    return {
+
+        url: data.publicUrl,
+
+        nome: arquivo.name,
+
+        caminho
+
+    };
+
+}
+
+
 /* ==================================================
-   09. EXCLUSÃO DE IMAGENS DO STORAGE
+   09. EXCLUSÃO DE ARQUIVOS DO STORAGE
 ================================================== */
 
-async function excluirImagem(url) {
+async function excluirArquivoDeBucket(url, bucket, prefixo = "destaques/") {
 
-    if (!url) {
+    if (!url || !bucket) {
         return;
     }
 
@@ -522,10 +734,10 @@ async function excluirImagem(url) {
         const endereco = new URL(url);
 
         const marcador =
-            `/storage/v1/object/public/${BUCKET}/`;
+            `/storage/v1/object/public/${bucket}/`;
 
         const { data } = supabase.storage
-            .from(BUCKET)
+            .from(bucket)
             .getPublicUrl("verificacao");
 
         const origemStorage =
@@ -543,12 +755,12 @@ async function excluirImagem(url) {
             endereco.pathname.slice(marcador.length)
         );
 
-        if (!caminho.startsWith("destaques/")) {
+        if (!caminho.startsWith(prefixo)) {
             return;
         }
 
         const { error } = await supabase.storage
-            .from(BUCKET)
+            .from(bucket)
             .remove([caminho]);
 
         if (error) {
@@ -558,11 +770,25 @@ async function excluirImagem(url) {
     } catch (erro) {
 
         console.warn(
-            "Não foi possível remover a imagem do Storage.",
+            `Não foi possível remover o ficheiro do bucket ${bucket}.`,
             erro
         );
 
     }
+
+}
+
+
+async function excluirImagem(url) {
+
+    await excluirArquivoDeBucket(url, BUCKET, "destaques/");
+
+}
+
+
+async function excluirPDF(url) {
+
+    await excluirArquivoDeBucket(url, BUCKET_ARQUIVOS, "destaques/");
 
 }
 
@@ -660,7 +886,9 @@ function filtrarDestaques() {
 
             destaque.descricao,
 
-            destaque.categoria
+            destaque.categoria,
+
+            destaque.arquivo_nome
 
         ].join(" "));
 
@@ -726,6 +954,14 @@ function renderizarDestaques() {
             destaque.imagem_url
         );
 
+        const badgePDF = destaque.arquivo_url
+            ? `
+                <span class="destaque-pdf-badge">
+                    PDF: ${escaparHTML(destaque.arquivo_nome || "Anexo")}
+                </span>
+            `
+            : "";
+
         const imagem = urlImagem
             ? `
                 <img
@@ -760,6 +996,8 @@ function renderizarDestaques() {
                     <small class="destaque-table-description">
                         ${escaparHTML(destaque.descricao)}
                     </small>
+
+                    ${badgePDF}
 
                 </td>
 
@@ -868,9 +1106,23 @@ function restaurarFormulario() {
 
     elementos.imagem.value = "";
 
+    if (elementos.arquivoAtual) {
+        elementos.arquivoAtual.value = "";
+    }
+
+    if (elementos.arquivoNomeAtual) {
+        elementos.arquivoNomeAtual.value = "";
+    }
+
+    if (elementos.arquivo) {
+        elementos.arquivo.value = "";
+    }
+
     imagemRemovida = false;
+    arquivoRemovido = false;
 
     ocultarPreview();
+    ocultarPreviewArquivo();
 
     elementos.formTitulo.textContent =
         "Novo destaque";
@@ -927,8 +1179,11 @@ elementos.formulario.addEventListener("submit", async evento => {
     const id = elementos.id.value;
 
     const imagemAnterior = elementos.imagemAtual.value;
+    const arquivoAnterior = elementos.arquivoAtual?.value || "";
+    const nomeArquivoAnterior = elementos.arquivoNomeAtual?.value || "";
 
     let novaImagem = null;
+    let novoPDF = null;
 
     let registroSalvo = false;
 
@@ -966,17 +1221,36 @@ elementos.formulario.addEventListener("submit", async evento => {
 
         const link = validarLink(elementos.link.value);
 
-        const arquivo = elementos.imagem.files[0];
+        const arquivoImagem = elementos.imagem.files[0];
+        const arquivoPDF = elementos.arquivo?.files?.[0] || null;
 
         let imagemURL = imagemRemovida
             ? null
             : imagemAnterior || null;
 
-        if (arquivo) {
+        let arquivoURL = arquivoRemovido
+            ? null
+            : arquivoAnterior || null;
 
-            novaImagem = await enviarImagem(arquivo);
+        let arquivoNome = arquivoRemovido
+            ? null
+            : nomeArquivoAnterior || null;
+
+        if (arquivoImagem) {
+
+            novaImagem = await enviarImagem(arquivoImagem);
 
             imagemURL = novaImagem.url;
+
+        }
+
+        if (arquivoPDF) {
+
+            novoPDF = await enviarArquivoPDF(arquivoPDF);
+
+            arquivoURL = novoPDF.url;
+
+            arquivoNome = novoPDF.nome;
 
         }
 
@@ -1000,6 +1274,10 @@ elementos.formulario.addEventListener("submit", async evento => {
             imagem_alt: imagemURL
                 ? elementos.imagemAlt.value.trim() || null
                 : null,
+
+            arquivo_url: arquivoURL,
+
+            arquivo_nome: arquivoURL ? arquivoNome : null,
 
             link,
 
@@ -1059,6 +1337,15 @@ elementos.formulario.addEventListener("submit", async evento => {
 
         }
 
+        if (
+            arquivoAnterior &&
+            arquivoAnterior !== arquivoURL
+        ) {
+
+            await excluirPDF(arquivoAnterior);
+
+        }
+
         limparFormulario();
 
         exibirMensagem(
@@ -1080,6 +1367,12 @@ elementos.formulario.addEventListener("submit", async evento => {
         if (novaImagem && !registroSalvo) {
 
             await excluirImagem(novaImagem.url);
+
+        }
+
+        if (novoPDF && !registroSalvo) {
+
+            await excluirPDF(novoPDF.url);
 
         }
 
@@ -1145,6 +1438,16 @@ function editarDestaque(id) {
     elementos.imagemAlt.value =
         destaque.imagem_alt || "";
 
+    if (elementos.arquivoAtual) {
+        elementos.arquivoAtual.value =
+            destaque.arquivo_url || "";
+    }
+
+    if (elementos.arquivoNomeAtual) {
+        elementos.arquivoNomeAtual.value =
+            destaque.arquivo_nome || "";
+    }
+
     elementos.link.value =
         destaque.link || "";
 
@@ -1158,6 +1461,7 @@ function editarDestaque(id) {
         destaque.status || "rascunho";
 
     imagemRemovida = false;
+    arquivoRemovido = false;
 
     const urlImagem = imagemSegura(
         destaque.imagem_url
@@ -1168,6 +1472,19 @@ function editarDestaque(id) {
         mostrarPreview(
             urlImagem,
             "Imagem cadastrada"
+        );
+
+    }
+
+    const urlPDF = imagemSegura(
+        destaque.arquivo_url
+    );
+
+    if (urlPDF) {
+
+        mostrarPreviewArquivo(
+            destaque.arquivo_nome || "Documento PDF cadastrado",
+            urlPDF
         );
 
     }
@@ -1347,6 +1664,14 @@ async function excluirDestaque(id) {
 
             await excluirImagem(
                 destaque.imagem_url
+            );
+
+        }
+
+        if (destaque.arquivo_url) {
+
+            await excluirPDF(
+                destaque.arquivo_url
             );
 
         }
@@ -1536,6 +1861,5 @@ async function iniciarModulo() {
     }
 
 }
-
 
 iniciarModulo();
