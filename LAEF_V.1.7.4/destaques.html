@@ -1,0 +1,383 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <meta name="description" content="Destaques, notícias, projetos e eventos do LAEF - Laboratório de Ensino de Física Marta Pernambuco.">
+
+    <title>Destaques | LAEF - Laboratório de Ensino de Física Marta Pernambuco</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,400;0,500;0,600;1,400&display=swap" rel="stylesheet">
+
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/responsive.css">
+    <link rel="stylesheet" href="css/destaques.css">
+
+    <script src="js/main.js" defer></script>
+    <script type="module" src="js/destaques.js"></script>
+</head>
+
+<body class="page-destaques">
+
+    <!-- CABEÇALHO -->
+    <header class="header">
+
+        <div class="container header-content">
+
+            <a href="index.html" class="brand">
+
+                <div class="brand-logo">
+                    <img src="assets/img/logo.png" alt="Logo LAEF">
+                </div>
+
+                <div class="brand-text">
+                    <strong>LAEF</strong>
+                    <span>Laboratório de Ensino de Física <br> Marta Pernambuco</span>
+                </div>
+
+            </a>
+
+            <button class="menu-toggle" aria-label="Abrir menu" aria-expanded="false">
+                <span></span>
+                <span></span>
+            </button>
+
+            <nav class="navigation">
+
+                <a href="index.html">Início</a>
+                <a href="sobre.html">Sobre</a>
+                <a href="monitores.html">Horário dos Monitores</a>
+                <a href="ensino.html">Ensino</a>
+                <a href="pesquisa.html">Pesquisa</a>
+                <a href="extensao.html">Extensão</a>
+                <a href="publicacoes.html">Publicações</a>
+                <a href="materiais.html">Materiais e Experimentos</a>
+                <a href="equipe.html">Equipe</a>
+                <a href="agenda.html">Agenda</a>
+                <a href="biblioteca.html">Biblioteca</a>
+                <a href="destaques.html" class="active" aria-current="page">Destaques</a>
+
+            </nav>
+
+        </div>
+
+    </header>
+
+
+    <main>
+
+        <!-- CABEÇALHO EDITORIAL DO BLOG -->
+        <section class="blog-intro section-padding">
+
+            <div class="container">
+
+                <div class="section-top">
+
+                    <div>
+                        <span class="section-index">01 / COMUNICAÇÃO INSTITUCIONAL</span>
+
+                        <h1>
+                            O laboratório
+                            em destaque
+                        </h1>
+                    </div>
+
+                    <p>
+                        Acompanhe acontecimentos, projetos, eventos,
+                        publicações e oportunidades desenvolvidas
+                        no LAEF · UFPE-CAA.
+                    </p>
+
+                </div>
+
+                <!-- BARRA DE FILTROS E BUSCA -->
+                <div class="blog-toolbar" aria-label="Filtros de publicações">
+
+                    <div class="blog-categories" id="blog-categories" role="tablist">
+                        <button type="button" class="blog-pill active" data-categoria="">Todas</button>
+                        <button type="button" class="blog-pill" data-categoria="Institucional">Institucional</button>
+                        <button type="button" class="blog-pill" data-categoria="Notícia">Notícias</button>
+                        <button type="button" class="blog-pill" data-categoria="Evento">Eventos</button>
+                        <button type="button" class="blog-pill" data-categoria="Ensino">Ensino</button>
+                        <button type="button" class="blog-pill" data-categoria="Pesquisa">Pesquisa</button>
+                        <button type="button" class="blog-pill" data-categoria="Extensão">Extensão</button>
+                        <button type="button" class="blog-pill" data-categoria="Publicação">Publicações</button>
+                        <button type="button" class="blog-pill" data-categoria="Oportunidade">Oportunidades</button>
+                        <button type="button" class="blog-pill" data-categoria="Comunicado">Comunicados</button>
+                    </div>
+
+                    <div class="blog-search">
+                        <input
+                            type="search"
+                            id="blog-busca"
+                            placeholder="Pesquisar no blog..."
+                            aria-label="Pesquisar destaque"
+                        >
+                    </div>
+
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- FEED DO BLOG -->
+        <section class="blog-feed section-padding" aria-live="polite">
+
+            <div class="container">
+
+                <!-- ESTADO VAZIO / CARREGAMENTO (MESMO ESTILO DO INDEX) -->
+                <div id="blog-status" class="highlights-placeholder" role="status">
+
+                    <div class="placeholder-content">
+
+                        <span>LAEF · COMUNICAÇÃO INSTITUCIONAL</span>
+
+                        <h3 id="blog-status-titulo">
+                            Carregando publicações do laboratório...
+                        </h3>
+
+                        <p id="blog-status-texto">
+                            Aguarde enquanto buscamos os destaques publicados.
+                        </p>
+
+                    </div>
+
+                    <div class="placeholder-symbol">
+                        ∞
+                    </div>
+
+                </div>
+
+                <!-- ARTIGO PRINCIPAL EM EVIDÊNCIA -->
+                <div id="blog-featured" class="blog-featured" hidden></div>
+
+                <!-- DIVISOR EDITORIAL -->
+                <div id="blog-feed-header" class="section-top blog-subtop" hidden>
+
+                    <div>
+                        <span class="section-index">02 / PUBLICAÇÕES RECENTES</span>
+                        <h2>Mais destaques</h2>
+                    </div>
+
+                    <span id="blog-contador" class="blog-contador">0 publicações</span>
+
+                </div>
+
+                <!-- GRADE DE ARTIGOS DO BLOG -->
+                <div id="blog-grid" class="blog-grid" hidden></div>
+
+            </div>
+
+        </section>
+
+    </main>
+
+
+    <!-- MODAL DE LEITURA DO ARTIGO -->
+    <dialog id="modal-artigo" class="blog-modal" aria-labelledby="modal-titulo">
+
+        <article class="blog-modal-article">
+
+            <div class="blog-modal-progress" aria-hidden="true">
+                <span id="modal-progresso-barra"></span>
+            </div>
+
+            <header class="blog-modal-header">
+
+                <div class="blog-modal-meta">
+                    <span id="modal-categoria" class="blog-tag"></span>
+                    <time id="modal-data"></time>
+                    <span class="blog-modal-sep" aria-hidden="true">·</span>
+                    <span id="modal-leitura"></span>
+                </div>
+
+                <button type="button" id="fechar-modal" class="blog-modal-close" aria-label="Fechar leitura">
+                    ✕
+                </button>
+
+            </header>
+
+            <div id="modal-media" class="blog-modal-media" hidden>
+                <img id="modal-img" alt="">
+            </div>
+
+            <div class="blog-modal-body">
+
+                <span class="blog-modal-kicker">LAEF · LEITURA COMPLETA</span>
+
+                <h2 id="modal-titulo"></h2>
+
+                <p id="modal-subtitulo" class="blog-modal-subtitulo" hidden></p>
+
+                <div id="modal-descricao" class="blog-modal-texto"></div>
+
+                <div class="blog-modal-actions">
+
+                    <a id="modal-link" class="button-primary" hidden>
+                        Saiba mais
+                        <span>↗</span>
+                    </a>
+
+                    <button type="button" id="fechar-modal-rodape" class="blog-modal-back" data-action="fechar-modal">
+                        Voltar aos destaques
+                    </button>
+
+                </div>
+
+            </div>
+
+        </article>
+
+    </dialog>
+
+
+    <!-- RODAPÉ -->
+    <footer class="footer">
+
+        <div class="container footer-content">
+
+            <div class="footer-brand">
+
+                <strong>LAEF</strong>
+
+                <p>
+                    Laboratório de Ensino de Física Marta Pernambuco
+                    <br>
+                    UFPE · Centro Acadêmico do Agreste
+                </p>
+
+            </div>
+
+            <!-- ACESSO ADMINISTRATIVO -->
+            <a href="adm/login.html" class="admin-access">
+
+                <svg
+                    xmlns="http://www.w3.org/2000/svg"
+                    width="13"
+                    height="13"
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="1.6"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                    aria-hidden="true">
+
+                    <rect x="4" y="10" width="16" height="11" rx="2"/>
+                    <path d="M8 10V7a4 4 0 0 1 8 0v3"/>
+
+                </svg>
+
+                <span>Acesso administrativo</span>
+
+            </a>
+
+            <div class="footer-bottom">
+
+                <span>
+                    © 2026 LAEF. Todos os direitos reservados.
+                </span>
+
+                <span>
+                    Caruaru · Pernambuco · Brasil
+                </span>
+
+            </div>
+
+        </div>
+
+    </footer>
+
+    <script>
+        (() => {
+            const modal = document.getElementById("modal-artigo");
+            const barra = document.getElementById("modal-progresso-barra");
+            const fecharRodape = document.getElementById("fechar-modal-rodape");
+
+            const normalizarCategoria = (valor = "") =>
+                String(valor)
+                    .normalize("NFD")
+                    .replace(/[\u0300-\u036f]/g, "")
+                    .trim()
+                    .toLowerCase();
+
+            const aplicarCoresCategorias = (raiz = document) => {
+                raiz.querySelectorAll(".blog-tag").forEach((tag) => {
+                    const slug = normalizarCategoria(tag.textContent);
+                    if (slug) {
+                        tag.setAttribute("data-cat", slug);
+                    } else {
+                        tag.removeAttribute("data-cat");
+                    }
+                });
+
+                raiz.querySelectorAll(".blog-pill[data-categoria]").forEach((pill) => {
+                    const slug = normalizarCategoria(pill.dataset.categoria);
+                    if (slug) {
+                        pill.setAttribute("data-cat", slug);
+                    }
+                });
+            };
+
+            aplicarCoresCategorias();
+
+            const feedAlvo = document.querySelector(".blog-feed") || document.body;
+            new MutationObserver(() => aplicarCoresCategorias(feedAlvo)).observe(feedAlvo, {
+                childList: true,
+                subtree: true,
+                characterData: true
+            });
+
+            if (!modal) return;
+
+            const categoriaModal = document.getElementById("modal-categoria");
+            if (categoriaModal) {
+                new MutationObserver(() => aplicarCoresCategorias(categoriaModal)).observe(categoriaModal, {
+                    childList: true,
+                    subtree: true,
+                    characterData: true
+                });
+            }
+
+            const atualizarProgresso = () => {
+                if (!barra) return;
+                const totalRolavel = modal.scrollHeight - modal.clientHeight;
+                const pct = totalRolavel > 0
+                    ? Math.min(100, Math.max(0, (modal.scrollTop / totalRolavel) * 100))
+                    : 0;
+                barra.style.width = `${pct}%`;
+            };
+
+            modal.addEventListener("scroll", atualizarProgresso, { passive: true });
+            modal.addEventListener("toggle", () => {
+                if (modal.open) {
+                    aplicarCoresCategorias(modal);
+                    modal.scrollTop = 0;
+                    atualizarProgresso();
+                } else if (barra) {
+                    barra.style.width = "0%";
+                }
+            });
+
+            modal.addEventListener("click", (evento) => {
+                if (evento.target === modal) {
+                    modal.close();
+                }
+            });
+
+            fecharRodape?.addEventListener("click", () => {
+                if (modal.open) modal.close();
+            });
+        })();
+    </script>
+
+</body>
+
+</html>
